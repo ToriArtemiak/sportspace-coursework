@@ -1,5 +1,6 @@
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from datetime import date, time, datetime
 
 
 class SportsCenterRead(BaseModel):
@@ -74,3 +75,38 @@ class UserRead(BaseModel):
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str
+
+
+# Інформація про тренування в розкладі
+class TrainingSessionRead(BaseModel):
+    id: int
+    section_id: int
+    section_name: str
+    sport_type: str
+    trainer_name: str
+    hall_name: str
+    session_date: date
+    start_time: time
+    end_time: time
+    capacity: int
+    booked_places: int
+    available_places: int
+    price_uah: int
+
+
+# Дані для створення бронювання
+class BookingCreate(BaseModel):
+    training_session_id: int = Field(gt=0)
+
+
+# Інформація про бронювання користувача
+class BookingRead(BaseModel):
+    id: int
+    training_session_id: int
+    status: str
+    created_at: datetime
+    section_name: str
+    session_date: date
+    start_time: time
+    end_time: time
+    price_uah: int
