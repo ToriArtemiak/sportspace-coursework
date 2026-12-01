@@ -147,6 +147,11 @@ class User(Base):
         back_populates="user"
     )
 
+    loyalty_account: Mapped["LoyaltyAccount"] = relationship(
+    back_populates="user",
+    uselist=False
+    )
+
 
 # Конкретне тренування в розкладі
 class TrainingSession(Base):
@@ -244,5 +249,46 @@ class Booking(Base):
         CheckConstraint(
             "status IN ('confirmed', 'cancelled')",
             name="booking_valid_status"
+        ),
+    )
+
+
+# Бонусна картка користувача
+class LoyaltyAccount(Base):
+    __tablename__ = "loyalty_accounts"
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True
+    )
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id"),
+        unique=True,
+        nullable=False
+    )
+
+    tier: Mapped[str] = mapped_column(
+        String(20),
+        default="standard",
+        nullable=False
+    )
+
+    points_balance: Mapped[int] = mapped_column(
+        default=0,
+        nullable=False
+    )
+
+    user: Mapped["User"] = relationship(
+        back_populates="loyalty_account"
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "tier IN ('standard', 'premium', 'corporate')",
+            name="loyalty_valid_tier"
+        ),
+        CheckConstraint(
+            "points_balance >= 0",
+            name="loyalty_positive_balance"
         ),
     )

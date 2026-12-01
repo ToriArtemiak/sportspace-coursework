@@ -110,3 +110,10 @@ class BookingRead(BaseModel):
     start_time: time
     end_time: time
     price_uah: int
+
+
+class LoyaltyAccountRead(BaseModel):
+    tier: str
+    points_balance: int
+    bonus_percent: int
+    includes_pool: bool

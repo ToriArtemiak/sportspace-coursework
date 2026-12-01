@@ -18,7 +18,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models import User
+from app.models import User, LoyaltyAccount
 from app.schemas import UserCreate, UserRead, TokenResponse
 
 
@@ -81,6 +81,11 @@ def register_user(
         role="client",
     )
 
+    new_user.loyalty_account = LoyaltyAccount(
+    tier="standard",
+    points_balance=0
+    )
+    
     db.add(new_user)
 
     try:
