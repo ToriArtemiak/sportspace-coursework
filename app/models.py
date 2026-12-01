@@ -292,3 +292,53 @@ class LoyaltyAccount(Base):
             name="loyalty_positive_balance"
         ),
     )
+
+
+# Історія бонусних операцій
+class LoyaltyTransaction(Base):
+    __tablename__ = "loyalty_transactions"
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True
+    )
+
+    loyalty_account_id: Mapped[int] = mapped_column(
+        ForeignKey("loyalty_accounts.id"),
+        nullable=False,
+        index=True
+    )
+
+    booking_id: Mapped[int] = mapped_column(
+        ForeignKey("bookings.id"),
+        nullable=False,
+        index=True
+    )
+
+    points_change: Mapped[int] = mapped_column(
+        nullable=False
+    )
+
+    reason: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        nullable=False,
+        default=lambda: datetime.now(
+            timezone.utc
+        ).replace(tzinfo=None)
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "reason IN ('earned', 'reversed')",
+            name="loyalty_reason_valid"
+        ),
+        CheckConstraint(
+            "(reason = 'earned' AND points_change >= 0) "
+            "OR (reason = 'reversed' AND points_change <= 0)",
+            name="loyalty_points_sign_valid"
+        ),
+    )

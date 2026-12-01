@@ -21,6 +21,10 @@ from app.schemas import (
     BookingRead,
 )
 
+from app.loyalty_service import (
+    award_booking_points,
+    reverse_booking_points,
+)
 
 router = APIRouter(
     prefix="/api",
@@ -212,10 +216,23 @@ def create_booking(
                 )
                 db.add(booking)
 
+            
+            # Зберігаємо бронювання в поточній транзакції
+            db.flush()
+
+            # Нараховуємо бонуси
+            award_booking_points(
+                db,
+                booking,
+                training.section.price_uah
+            )
+
+            # Зберігаємо бронювання і бонуси разом
             db.commit()
             db.refresh(booking)
 
             return booking_response(booking)
+
 
         except IntegrityError:
             db.rollback()
@@ -288,8 +305,16 @@ def cancel_booking(
 
         check_future_session(booking.training_session)
 
+        
+        # Скасовуємо бонуси цього бронювання
+        reverse_booking_points(db, booking)
+
+        # Змінюємо статус бронювання
         booking.status = "cancelled"
+
+        # Зберігаємо зміни однією транзакцією
         db.commit()
+
 
         return {
             "id": booking_id,
