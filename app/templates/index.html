@@ -201,23 +201,101 @@
 </section>
 
 
+<section class="schedule-section" id="schedule">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <p class="section-kicker">РОЗКЛАД SPORTSPACE</p>
+                <h2>Найближчі тренування</h2>
+            </div>
+
+            <p>
+                Обирай зручну дату та бронюй місце
+                на своє улюблене заняття.
+            </p>
+        </div>
+
+        <p id="scheduleStatus"
+           class="booking-status"
+           role="status">
+            Завантаження розкладу...
+        </p>
+
+        <div id="scheduleList" class="schedule-grid"></div>
+
+    </div>
+</section>
+
+
+<!-- Розклад майбутніх тренувань -->
+<section class="schedule-section" id="schedule">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <p class="section-kicker">
+                    РОЗКЛАД SPORTSPACE
+                </p>
+                <h2>Найближчі тренування</h2>
+            </div>
+
+            <p>
+                Обирай зручну дату та бронюй місце
+                на своє улюблене заняття.
+            </p>
+        </div>
+
+        <p id="scheduleStatus"
+           class="booking-status"
+           role="status">
+            Завантаження розкладу...
+        </p>
+
+        <div id="scheduleList"
+             class="schedule-grid">
+        </div>
+
+    </div>
+</section>
+
+
 <section class="account-section" id="accountSection" hidden>
     <div class="container">
+
         <div class="account-card">
             <div>
                 <p class="section-kicker">ОСОБИСТИЙ КАБІНЕТ</p>
-                <h2>Привіт, <span id="accountName"></span>!</h2>
+                <h2>
+                    Привіт, <span id="accountName"></span>!
+                </h2>
                 <p id="accountEmail"></p>
                 <p id="accountRole"></p>
             </div>
 
-            <button type="button" id="logoutButton"
+            <button type="button"
+                    id="logoutButton"
                     class="logout-button">
                 Вийти з акаунта
             </button>
         </div>
+
+        <div class="my-bookings-panel">
+            <h3>Мої бронювання</h3>
+
+            <p id="myBookingsStatus"
+               class="booking-status"
+               role="status">
+                Завантаження бронювань...
+            </p>
+
+            <div id="myBookingsList"
+                 class="my-bookings-list"></div>
+        </div>
+
     </div>
 </section>
+
 
 </main>
 
@@ -296,5 +374,6 @@
 
 <script src="/static/catalog.js"></script>
 <script src="/static/auth.js"></script>
+<script src="/static/bookings.js"></script>
 </body>
 </html>

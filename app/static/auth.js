@@ -181,6 +181,10 @@ loginForm.addEventListener("submit", async (event) => {
 
         showAccount();
 
+        window.dispatchEvent(
+            new Event("sportspace:auth-changed")
+        );
+
         loginForm.reset();
         authDialog.close();
 
@@ -223,9 +227,22 @@ logoutButton.addEventListener("click", () => {
     accountSection.hidden = true;
     openAuth.textContent = "Увійти";
 
+    window.dispatchEvent(
+        new Event("sportspace:auth-changed")
+    );
+
     authStatus.textContent = "";
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
+
+window.sportSpaceAuth = {
+    getToken: () => accessToken,
+
+    openLogin: () => {
+        setAuthMode("login");
+        authDialog.showModal();
+    }
+};
 
 

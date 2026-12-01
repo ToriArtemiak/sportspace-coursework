@@ -761,3 +761,165 @@ a {
         padding: 11px 16px;
     }
 }
+
+
+/* Розклад тренувань */
+
+.schedule-section {
+    background: #f6f6f0;
+    padding: 90px 0;
+}
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.schedule-card {
+    background: white;
+    padding: 28px;
+    border: 1px solid #dce5dc;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.schedule-card h3 {
+    font-size: 25px;
+    line-height: 1.2;
+}
+
+.schedule-category {
+    color: #648738;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.schedule-detail {
+    font-size: 14px;
+    color: #637171;
+}
+
+.schedule-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid #e5eae5;
+}
+
+.schedule-price {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.booking-button {
+    background: var(--dark);
+    color: white;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.booking-button:hover:not(:disabled) {
+    background: #304b43;
+}
+
+.booking-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.booking-status {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Особисті бронювання */
+
+.my-bookings-panel {
+    margin-top: 32px;
+}
+
+.my-bookings-panel h3 {
+    font-size: 26px;
+    margin-bottom: 16px;
+}
+
+.my-bookings-list {
+    display: grid;
+    gap: 14px;
+}
+
+.my-booking-card {
+    background: white;
+    border: 1px solid #dce5dc;
+    padding: 24px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.my-booking-card h4 {
+    font-size: 19px;
+}
+
+.my-booking-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.booking-confirmed {
+    color: #397542 !important;
+    font-weight: 700;
+}
+
+.booking-cancelled {
+    color: #a15c59 !important;
+    font-weight: 700;
+}
+
+.cancel-booking-button {
+    border: 1px solid #c99997;
+    background: white;
+    color: #9b4744;
+    border-radius: 9px;
+    padding: 11px 15px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.cancel-booking-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+@media (max-width: 700px) {
+    .schedule-section {
+        padding: 60px 0;
+    }
+
+    .schedule-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .my-booking-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .schedule-footer {
+        flex-wrap: wrap;
+    }
+}
