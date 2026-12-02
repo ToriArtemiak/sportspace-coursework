@@ -337,6 +337,10 @@ async function bookSession(sessionId, button) {
 
         await refreshBookingData();
 
+        window.dispatchEvent(
+            new Event("sportspace:bookings-changed")
+        );
+
         scheduleStatus.textContent =
             "Місце успішно заброньовано!";
 
@@ -377,6 +381,10 @@ async function cancelBooking(bookingId, button) {
         }
 
         await refreshBookingData();
+
+        window.dispatchEvent(
+            new Event("sportspace:bookings-changed")
+        );
 
         myBookingsStatus.textContent =
             "Бронювання успішно скасовано.";
