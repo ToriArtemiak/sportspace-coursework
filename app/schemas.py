@@ -117,3 +117,14 @@ class LoyaltyAccountRead(BaseModel):
     points_balance: int
     bonus_percent: int
     includes_pool: bool
+
+
+# Інформація про одну бонусну операцію
+class LoyaltyTransactionRead(BaseModel):
+    id: int
+    booking_id: int
+    points_change: int
+    reason: str
+    created_at: datetime
+    section_name: str
+    session_date: date
