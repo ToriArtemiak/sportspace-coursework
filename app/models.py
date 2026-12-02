@@ -342,3 +342,62 @@ class LoyaltyTransaction(Base):
             name="loyalty_points_sign_valid"
         ),
     )
+
+
+# Абонементи SportSpace
+class SubscriptionPlan(Base):
+    __tablename__ = "subscription_plans"
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True
+    )
+
+    code: Mapped[str] = mapped_column(
+        String(32),
+        unique=True,
+        nullable=False
+    )
+
+    name: Mapped[str] = mapped_column(
+        String(80),
+        nullable=False
+    )
+
+    price_uah: Mapped[int] = mapped_column(
+        nullable=False
+    )
+
+    duration_days: Mapped[int] = mapped_column(
+        default=30,
+        nullable=False
+    )
+
+    # None означає необмежену кількість занять
+    visit_limit: Mapped[int | None] = mapped_column(
+        nullable=True
+    )
+
+    description: Mapped[str] = mapped_column(
+        String(255),
+        nullable=False
+    )
+
+    is_active: Mapped[bool] = mapped_column(
+        default=True,
+        nullable=False
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "price_uah >= 0",
+            name="subscription_price_nonnegative"
+        ),
+        CheckConstraint(
+            "duration_days > 0",
+            name="subscription_duration_positive"
+        ),
+        CheckConstraint(
+            "visit_limit IS NULL OR visit_limit > 0",
+            name="subscription_visit_limit_positive"
+        ),
+    )
