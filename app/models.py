@@ -458,3 +458,35 @@ class UserSubscription(Base):
             name="user_subscription_visits_nonnegative"
         ),
     )
+
+
+# Облік використання абонементів
+class SubscriptionVisit(Base):
+    __tablename__ = "subscription_visits"
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True
+    )
+
+    booking_id: Mapped[int] = mapped_column(
+        ForeignKey("bookings.id"),
+        nullable=False,
+        index=True
+    )
+
+    user_subscription_id: Mapped[int] = mapped_column(
+        ForeignKey("user_subscriptions.id"),
+        nullable=False,
+        index=True
+    )
+
+    used_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        nullable=False
+    )
+
+    # Заповнюється після скасування бронювання
+    restored_at: Mapped[datetime | None] = mapped_column(
+        DateTime,
+        nullable=True
+    )
