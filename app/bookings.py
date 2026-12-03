@@ -26,6 +26,11 @@ from app.loyalty_service import (
     reverse_booking_points,
 )
 
+from app.subscription_service import (
+    use_subscription_visit,
+    restore_subscription_visit,
+)
+
 router = APIRouter(
     prefix="/api",
     tags=["Bookings"]
@@ -220,6 +225,9 @@ def create_booking(
             # Зберігаємо бронювання в поточній транзакції
             db.flush()
 
+            # Використовуємо одне заняття абонемента
+            use_subscription_visit(db, booking)
+
             # Нараховуємо бонуси
             award_booking_points(
                 db,
@@ -306,14 +314,19 @@ def cancel_booking(
         check_future_session(booking.training_session)
 
         
-        # Скасовуємо бонуси цього бронювання
+        
+        # Повертаємо одне заняття абонемента
+        restore_subscription_visit(db, booking)
+
+        # Скасовуємо нараховані бонуси
         reverse_booking_points(db, booking)
 
         # Змінюємо статус бронювання
         booking.status = "cancelled"
 
-        # Зберігаємо зміни однією транзакцією
+        # Зберігаємо всі зміни разом
         db.commit()
+
 
 
         return {

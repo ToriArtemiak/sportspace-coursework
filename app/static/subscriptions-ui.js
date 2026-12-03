@@ -318,3 +318,10 @@ window.addEventListener(
 // Початкове завантаження
 loadSubscriptionPlans();
 loadActiveSubscription();
+
+
+// Оновлення абонемента після бронювання або скасування
+window.addEventListener(
+    "sportspace:bookings-changed",
+    loadActiveSubscription
+);
