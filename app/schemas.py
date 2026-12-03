@@ -128,3 +128,15 @@ class LoyaltyTransactionRead(BaseModel):
     created_at: datetime
     section_name: str
     session_date: date
+
+
+# Дані абонементу, які повертає API
+class SubscriptionPlanRead(BaseModel):
+    id: int
+    code: str
+    name: str
+    price_uah: int
+    duration_days: int
+    visit_limit: int | None
+    description: str
+    is_active: bool

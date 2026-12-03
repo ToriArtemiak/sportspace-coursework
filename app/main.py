@@ -18,6 +18,8 @@ from app.bookings import router as bookings_router
 
 from app.loyalty_api import router as loyalty_router
 
+from app.subscriptions import router as subscriptions_router
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
@@ -55,6 +57,7 @@ app.include_router(catalog_router)
 app.include_router(auth_router)
 app.include_router(bookings_router)
 app.include_router(loyalty_router)
+app.include_router(subscriptions_router)
 
 @app.get("/", response_class=FileResponse)
 def home():
