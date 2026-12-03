@@ -261,6 +261,37 @@
 </section>
 
 
+<!-- Абонементи -->
+<section class="subscriptions-section" id="subscriptions">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <p class="section-kicker">
+                    АБОНЕМЕНТИ SPORTSPACE
+                </p>
+                <h2>Обери свій абонемент</h2>
+            </div>
+
+            <p>
+                Займайся регулярно та заощаджуй
+                на улюблених тренуваннях.
+            </p>
+        </div>
+
+        <p id="subscriptionsStatus"
+           class="booking-status"
+           role="status">
+            Завантаження абонементів...
+        </p>
+
+        <div id="subscriptionPlans"
+             class="subscription-grid">
+        </div>
+
+    </div>
+</section>
+
 <section class="account-section" id="accountSection" hidden>
     <div class="container">
 
@@ -335,6 +366,23 @@
 
 
 </section>
+
+
+<!-- Активний абонемент користувача -->
+<section id="activeSubscriptionPanel"
+         class="active-subscription-panel"
+         hidden>
+
+    <h3>Мій абонемент</h3>
+
+    <div id="activeSubscriptionCard"></div>
+
+    <p id="activeSubscriptionStatus"
+       class="booking-status"
+       role="status"></p>
+
+</section>
+
 
         <div class="my-bookings-panel">
             <h3>Мої бронювання</h3>
@@ -432,5 +480,6 @@
 <script src="/static/auth.js"></script>
 <script src="/static/bookings.js"></script>
 <script src="/static/loyalty-ui.js"></script>
+<script src="/static/subscriptions-ui.js"></script>
 </body>
 </html>

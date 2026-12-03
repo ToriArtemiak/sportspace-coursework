@@ -1015,3 +1015,108 @@ a {
         font-size: 36px;
     }
 }
+
+/* Абонементи SportSpace */
+
+.subscriptions-section {
+    padding: 90px 0;
+    background: #f6f6f0;
+}
+
+.subscription-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.subscription-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 30px;
+    border-radius: 18px;
+    background: white;
+    border: 1px solid #dce5dc;
+}
+
+.subscription-card.featured {
+    background: #193b36;
+    color: white;
+}
+
+.subscription-card h3 {
+    font-size: 26px;
+}
+
+.subscription-price {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.subscription-description {
+    color: #71817a;
+    font-size: 14px;
+}
+
+.subscription-card.featured .subscription-description {
+    color: #b5d9c3;
+}
+
+.subscription-button {
+    margin-top: auto;
+    background: #c8f579;
+    color: #193b36;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.subscription-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.active-subscription-panel {
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
+
+.active-subscription-panel[hidden] {
+    display: none;
+}
+
+.active-subscription-panel h3 {
+    font-size: 25px;
+    margin-bottom: 16px;
+}
+
+.active-subscription-card {
+    max-width: 500px;
+    padding: 28px;
+    background: #193b36;
+    color: white;
+    border-radius: 18px;
+}
+
+.active-subscription-card h4 {
+    font-size: 27px;
+    color: #c8f579;
+    margin-bottom: 16px;
+}
+
+.active-subscription-card p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+@media (max-width: 800px) {
+    .subscription-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subscriptions-section {
+        padding: 60px 0;
+    }
+}
