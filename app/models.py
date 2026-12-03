@@ -401,3 +401,60 @@ class SubscriptionPlan(Base):
             name="subscription_visit_limit_positive"
         ),
     )
+
+
+# Придбаний користувачем абонемент
+class UserSubscription(Base):
+    __tablename__ = "user_subscriptions"
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True
+    )
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True
+    )
+
+    plan_id: Mapped[int] = mapped_column(
+        ForeignKey("subscription_plans.id"),
+        nullable=False
+    )
+
+    starts_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        nullable=False
+    )
+
+    ends_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        nullable=False
+    )
+
+    # None означає Unlimited
+    remaining_visits: Mapped[int | None] = mapped_column(
+        nullable=True
+    )
+
+    price_paid_uah: Mapped[int] = mapped_column(
+        nullable=False
+    )
+
+    # Лише демонстраційна оплата
+    payment_status: Mapped[str] = mapped_column(
+        String(30),
+        default="simulated",
+        nullable=False
+    )
+
+    __table_args__ = (
+        CheckConstraint(
+            "price_paid_uah >= 0",
+            name="user_subscription_price_positive"
+        ),
+        CheckConstraint(
+            "remaining_visits IS NULL OR remaining_visits >= 0",
+            name="user_subscription_visits_nonnegative"
+        ),
+    )

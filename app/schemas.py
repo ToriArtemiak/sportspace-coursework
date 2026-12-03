@@ -140,3 +140,20 @@ class SubscriptionPlanRead(BaseModel):
     visit_limit: int | None
     description: str
     is_active: bool
+
+
+# Запит на придбання абонемента
+class SubscriptionPurchaseRequest(BaseModel):
+    code: str
+
+
+# Дані придбаного абонемента
+class UserSubscriptionRead(BaseModel):
+    id: int
+    plan_code: str
+    plan_name: str
+    starts_at: datetime
+    ends_at: datetime
+    remaining_visits: int | None
+    price_paid_uah: int
+    payment_status: str
