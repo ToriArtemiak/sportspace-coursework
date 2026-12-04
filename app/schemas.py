@@ -157,3 +157,13 @@ class UserSubscriptionRead(BaseModel):
     remaining_visits: int | None
     price_paid_uah: int
     payment_status: str
+
+
+# Відповідь API зі сповіщенням
+class NotificationRead(BaseModel):
+    id: int
+    kind: str
+    title: str
+    message: str
+    is_read: bool
+    created_at: datetime
