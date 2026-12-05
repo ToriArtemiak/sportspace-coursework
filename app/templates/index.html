@@ -420,6 +420,74 @@
 </section>
 
 
+    <!-- Панель адміністратора SportSpace -->
+    <section id="adminDashboard"
+            class="admin-dashboard"
+            hidden>
+
+        <div class="admin-heading">
+            <div>
+                <p class="section-kicker">
+                    SPORTSPACE ADMIN
+                </p>
+                <h3>Панель адміністратора</h3>
+                <p>Статистика та керування спортивним центром</p>
+            </div>
+
+            <button type="button"
+                    id="adminRefreshBtn"
+                    class="admin-refresh-btn">
+                Оновити дані
+            </button>
+        </div>
+
+        <p id="adminMessage"
+        class="booking-status"
+        role="status"></p>
+
+        <!-- Статистичні картки -->
+        <div id="adminStats"
+            class="admin-stats"></div>
+
+        <!-- Таблиця бронювань -->
+        <div class="admin-bookings-panel">
+
+            <div class="admin-bookings-heading">
+                <h4>Бронювання користувачів</h4>
+
+                <label for="adminStatusFilter">
+                    Статус:
+                </label>
+
+                <select id="adminStatusFilter">
+                    <option value="all">Усі</option>
+                    <option value="confirmed">Підтверджені</option>
+                    <option value="cancelled">Скасовані</option>
+                </select>
+            </div>
+
+            <div class="admin-table-scroll">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Клієнт</th>
+                            <th>Тренування</th>
+                            <th>Дата і час</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="adminBookingsBody"></tbody>
+                </table>
+            </div>
+
+            <p id="adminBookingsCount"
+            class="admin-bookings-count"></p>
+
+        </div>
+    </section>
+
+
         <div class="my-bookings-panel">
             <h3>Мої бронювання</h3>
 
@@ -514,6 +582,7 @@
 
 <script src="/static/catalog.js"></script>
 <script src="/static/auth.js"></script>
+<script src="/static/admin-ui.js"></script>
 <script src="/static/notifications-ui.js"></script>
 <script src="/static/bookings.js"></script>
 <script src="/static/loyalty-ui.js"></script>
