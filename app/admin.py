@@ -15,6 +15,8 @@ from app.models import (
     Booking,
 )
 
+from zoneinfo import ZoneInfo
+from sqlalchemy.exc import IntegrityError
 
 router = APIRouter(
     prefix="/api/admin",
@@ -137,3 +139,109 @@ def get_all_bookings(
         )
         for booking in bookings
     ]
+
+
+# Дані для створення нового тренування
+class AdminSessionCreate(BaseModel):
+    section_id: int
+    session_date: date
+    start_time: time
+    end_time: time
+
+
+# Відповідь після створення тренування
+class AdminSessionRead(BaseModel):
+    id: int
+    section_id: int
+    section_name: str
+    session_date: date
+    start_time: time
+    end_time: time
+
+
+# Створення тренування адміністратором
+@router.post(
+    "/sessions",
+    response_model=AdminSessionRead,
+    status_code=201
+)
+def create_admin_session(
+    data: AdminSessionCreate,
+    admin: User = Depends(get_admin_user),
+    db: Session = Depends(get_db),
+):
+    # Перевіряємо, чи існує спортивна секція
+    section = db.get(SportsSection, data.section_id)
+
+    if section is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Sports section not found"
+        )
+
+    # Час завершення повинен бути пізніше початку
+    if data.start_time >= data.end_time:
+        raise HTTPException(
+            status_code=400,
+            detail="End time must be after start time"
+        )
+
+    # Не дозволяємо створювати заняття в минулому
+    kyiv_tz = ZoneInfo("Europe/Kyiv")
+
+    session_start = datetime.combine(
+        data.session_date,
+        data.start_time,
+        tzinfo=kyiv_tz
+    )
+
+    if session_start <= datetime.now(kyiv_tz):
+        raise HTTPException(
+            status_code=400,
+            detail="Training session must be in the future"
+        )
+
+    # Перевіряємо, чи немає дубліката
+    existing = db.scalar(
+        select(TrainingSession).where(
+            TrainingSession.section_id == data.section_id,
+            TrainingSession.session_date == data.session_date,
+            TrainingSession.start_time == data.start_time
+        )
+    )
+
+    if existing is not None:
+        raise HTTPException(
+            status_code=409,
+            detail="Training session already exists"
+        )
+
+    # Створюємо нове тренування
+    training = TrainingSession(
+        section_id=data.section_id,
+        session_date=data.session_date,
+        start_time=data.start_time,
+        end_time=data.end_time
+    )
+
+    db.add(training)
+
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail="Training session already exists"
+        )
+
+    db.refresh(training)
+
+    return AdminSessionRead(
+        id=training.id,
+        section_id=training.section_id,
+        section_name=section.name,
+        session_date=training.session_date,
+        start_time=training.start_time,
+        end_time=training.end_time
+    )
