@@ -293,6 +293,10 @@ async function purchaseSubscription(code) {
 
         await loadActiveSubscription();
 
+        window.dispatchEvent(
+            new Event("sportspace:subscription-purchased")
+        );
+        
         subscriptionsStatus.textContent =
             "Абонемент успішно активовано!";
 
