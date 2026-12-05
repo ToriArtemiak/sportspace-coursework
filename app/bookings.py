@@ -31,6 +31,11 @@ from app.subscription_service import (
     restore_subscription_visit,
 )
 
+from app.observer import (
+    SportSpaceEvent,
+    event_publisher,
+)
+
 router = APIRouter(
     prefix="/api",
     tags=["Bookings"]
@@ -235,6 +240,16 @@ def create_booking(
                 training.section.price_uah
             )
 
+            # Повідомляємо про успішне бронювання
+            event_publisher.notify(
+                SportSpaceEvent(
+                    event_type="booking_created",
+                    user_id=booking.user_id,
+                    subject=training.section.name,
+                ),
+                db,
+            )
+
             # Зберігаємо бронювання і бонуси разом
             db.commit()
             db.refresh(booking)
@@ -323,6 +338,16 @@ def cancel_booking(
 
         # Змінюємо статус бронювання
         booking.status = "cancelled"
+
+        # Сповіщення про скасування
+        event_publisher.notify(
+            SportSpaceEvent(
+                event_type="booking_cancelled",
+                user_id=booking.user_id,
+                subject=booking.training_session.section.name,
+            ),
+            db,
+        )
 
         # Зберігаємо всі зміни разом
         db.commit()

@@ -17,6 +17,10 @@ from app.schemas import (
     UserSubscriptionRead,
 )
 
+from app.observer import (
+    SportSpaceEvent,
+    event_publisher,
+)
 
 # Маршрути для роботи з абонементами
 router = APIRouter(
@@ -152,6 +156,17 @@ def purchase_subscription(
     )
 
     db.add(subscription)
+
+    # Створюємо сповіщення про придбання
+    event_publisher.notify(
+        SportSpaceEvent(
+            event_type="subscription_purchased",
+            user_id=current_user.id,
+            subject=plan.name,
+        ),
+        db,
+    )
+
     db.commit()
     db.refresh(subscription)
 
