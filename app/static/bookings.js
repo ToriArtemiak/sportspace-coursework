@@ -405,3 +405,9 @@ window.addEventListener(
 
 // Початкове завантаження
 refreshBookingData();
+
+// Оновлення розкладу після дій адміністратора
+window.addEventListener(
+    "sportspace:schedule-changed",
+    loadSchedule
+);

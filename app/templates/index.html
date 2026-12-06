@@ -254,8 +254,8 @@
         </div>
 
         <p id="scheduleStatus"
-           class="booking-status"
-           role="status">
+            class="booking-status"
+            role="status">
             Завантаження розкладу...
         </p>
 
@@ -284,13 +284,13 @@
         </div>
 
         <p id="scheduleStatus"
-           class="booking-status"
-           role="status">
+            class="booking-status"
+            role="status">
             Завантаження розкладу...
         </p>
 
         <div id="scheduleList"
-             class="schedule-grid">
+            class="schedule-grid">
         </div>
 
     </div>
@@ -316,13 +316,13 @@
         </div>
 
         <p id="subscriptionsStatus"
-           class="booking-status"
-           role="status">
+            class="booking-status"
+            role="status">
             Завантаження абонементів...
         </p>
 
         <div id="subscriptionPlans"
-             class="subscription-grid">
+            class="subscription-grid">
         </div>
 
     </div>
@@ -379,8 +379,8 @@
     </div>
 
     <p id="loyaltyStatus"
-       class="booking-status"
-       role="status"></p>
+        class="booking-status"
+        role="status"></p>
 
     
     <!-- Історія бонусних операцій -->
@@ -406,16 +406,16 @@
 
 <!-- Активний абонемент користувача -->
 <section id="activeSubscriptionPanel"
-         class="active-subscription-panel"
-         hidden>
+        class="active-subscription-panel"
+        hidden>
 
     <h3>Мій абонемент</h3>
 
     <div id="activeSubscriptionCard"></div>
 
     <p id="activeSubscriptionStatus"
-       class="booking-status"
-       role="status"></p>
+        class="booking-status"
+        role="status"></p>
 
 </section>
 
@@ -448,6 +448,71 @@
         <!-- Статистичні картки -->
         <div id="adminStats"
             class="admin-stats"></div>
+
+
+        <!-- Створення тренування -->
+        <div class="admin-session-panel">
+
+            <h4>Додати нове тренування</h4>
+
+            <form id="adminSessionForm"
+                class="admin-session-form">
+
+                <div class="admin-form-field">
+                    <label for="adminSectionSelect">
+                        Спортивна секція
+                    </label>
+
+                    <select id="adminSectionSelect" required>
+                        <option value="">
+                            Завантаження секцій...
+                        </option>
+                    </select>
+                </div>
+
+                <div class="admin-form-field">
+                    <label for="adminSessionDate">
+                        Дата тренування
+                    </label>
+
+                    <input type="date"
+                        id="adminSessionDate"
+                        required>
+                </div>
+
+                <div class="admin-form-field">
+                    <label for="adminStartTime">
+                        Час початку
+                    </label>
+
+                    <input type="time"
+                        id="adminStartTime"
+                        required>
+                </div>
+
+                <div class="admin-form-field">
+                    <label for="adminEndTime">
+                        Час завершення
+                    </label>
+
+                    <input type="time"
+                        id="adminEndTime"
+                        required>
+                </div>
+
+                <button type="submit"
+                        id="adminCreateSessionBtn"
+                        class="admin-create-session-btn">
+                    Створити тренування
+                </button>
+
+            </form>
+
+            <p id="adminSessionMessage"
+            class="booking-status"
+            role="status"></p>
+
+        </div>
 
         <!-- Таблиця бронювань -->
         <div class="admin-bookings-panel">
@@ -492,13 +557,13 @@
             <h3>Мої бронювання</h3>
 
             <p id="myBookingsStatus"
-               class="booking-status"
-               role="status">
+                class="booking-status"
+                role="status">
                 Завантаження бронювань...
             </p>
 
             <div id="myBookingsList"
-                 class="my-bookings-list"></div>
+                class="my-bookings-list"></div>
         </div>
 
     </div>
@@ -528,13 +593,13 @@
     <form id="loginForm" class="auth-form">
         <label for="loginEmail">Email</label>
         <input type="email" id="loginEmail"
-               autocomplete="username"
-               placeholder="name@example.com" required>
+                autocomplete="username"
+                placeholder="name@example.com" required>
 
         <label for="loginPassword">Пароль</label>
         <input type="password" id="loginPassword"
-               autocomplete="current-password"
-               placeholder="Введіть пароль" required>
+                autocomplete="current-password"
+                placeholder="Введіть пароль" required>
 
         <button type="submit" class="auth-submit">
             Увійти
@@ -545,17 +610,17 @@
     <form id="registerForm" class="auth-form" hidden>
         <label for="registerName">Повне ім'я</label>
         <input type="text" id="registerName"
-               minlength="2" maxlength="120"
-               autocomplete="name" required>
+                minlength="2" maxlength="120"
+                autocomplete="name" required>
 
         <label for="registerEmail">Email</label>
         <input type="email" id="registerEmail"
-               autocomplete="email" required>
+                autocomplete="email" required>
 
         <label for="registerPassword">Пароль</label>
         <input type="password" id="registerPassword"
-               minlength="8" maxlength="128"
-               autocomplete="new-password" required>
+                minlength="8" maxlength="128"
+                autocomplete="new-password" required>
 
         <button type="submit" class="auth-submit">
             Створити акаунт
@@ -563,7 +628,7 @@
     </form>
 
     <p id="authStatus" class="auth-status"
-       role="status" aria-live="polite"></p>
+        role="status" aria-live="polite"></p>
 
     <div class="auth-switch">
         <span id="authSwitchLabel">Ще немає акаунта?</span>

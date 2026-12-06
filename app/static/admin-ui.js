@@ -254,5 +254,181 @@
         }
     );
 
+
+    // Форма створення тренування
+    const sessionForm = document.getElementById(
+        "adminSessionForm"
+    );
+
+    const sectionSelect = document.getElementById(
+        "adminSectionSelect"
+    );
+
+    const sessionMessage = document.getElementById(
+        "adminSessionMessage"
+    );
+
+    const createSessionButton = document.getElementById(
+        "adminCreateSessionBtn"
+    );
+
+
+    // Завантажуємо спортивні секції
+    async function loadAdminSections() {
+        const token = window.sportSpaceAuth?.getToken();
+
+        sectionSelect.replaceChildren();
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Оберіть секцію";
+
+        sectionSelect.appendChild(placeholder);
+
+        if (!token) {
+            return;
+        }
+
+        try {
+            const response = await fetch("/api/sections");
+
+            if (!response.ok) {
+                throw new Error(
+                    `Помилка завантаження: ${response.status}`
+                );
+            }
+
+            const sections = await response.json();
+
+            // Не показуємо результат після виходу
+            if (window.sportSpaceAuth?.getToken() !== token) {
+                return;
+            }
+
+            sections.forEach((section) => {
+                const option = document.createElement("option");
+
+                option.value = section.id;
+                option.textContent = section.name;
+
+                sectionSelect.appendChild(option);
+            });
+
+        } catch (error) {
+            if (window.sportSpaceAuth?.getToken() === token) {
+                sessionMessage.textContent = error.message;
+            }
+        }
+    }
+
+
+    // Створення нового тренування
+    sessionForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const token = window.sportSpaceAuth?.getToken();
+
+        if (!token) {
+            sessionMessage.textContent =
+                "Спочатку увійдіть в акаунт.";
+            return;
+        }
+
+        const sectionId = Number(sectionSelect.value);
+        const sessionDate = document.getElementById(
+            "adminSessionDate"
+        ).value;
+
+        const startTime = document.getElementById(
+            "adminStartTime"
+        ).value;
+
+        const endTime = document.getElementById(
+            "adminEndTime"
+        ).value;
+
+        if (!sectionId || !sessionDate || !startTime || !endTime) {
+            sessionMessage.textContent =
+                "Заповніть усі поля.";
+            return;
+        }
+
+        if (startTime >= endTime) {
+            sessionMessage.textContent =
+                "Час завершення має бути пізніше початку.";
+            return;
+        }
+
+        createSessionButton.disabled = true;
+        sessionMessage.textContent =
+            "Створюємо тренування...";
+
+        try {
+            const response = await fetch(
+                "/api/admin/sessions",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        section_id: sectionId,
+                        session_date: sessionDate,
+                        start_time: startTime,
+                        end_time: endTime
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                const detail = result.detail;
+
+                throw new Error(
+                    typeof detail === "string"
+                        ? detail
+                        : `Помилка ${response.status}`
+                );
+            }
+
+            if (window.sportSpaceAuth?.getToken() !== token) {
+                return;
+            }
+
+            sessionForm.reset();
+
+            sessionMessage.textContent =
+                `Тренування №${result.id} успішно створено!`;
+
+            
+            // Оновлюємо статистику адміністратора
+            await loadAdminDashboard();
+
+            // Безпосередньо перезавантажуємо розклад
+            if (typeof window.loadSchedule === "function") {
+                await window.loadSchedule();
+            }
+
+
+        } catch (error) {
+            if (window.sportSpaceAuth?.getToken() === token) {
+                sessionMessage.textContent = error.message;
+            }
+        } finally {
+            createSessionButton.disabled = false;
+        }
+    });
+
+
+    // Оновлюємо список секцій після авторизації
+    window.addEventListener(
+        "sportspace:auth-changed",
+        loadAdminSections
+    );
+
+    loadAdminSections();
+
     loadAdminDashboard();
 })();

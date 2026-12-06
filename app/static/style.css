@@ -1405,3 +1405,91 @@ a {
         padding: 16px;
     }
 }
+
+
+/* Форма створення тренувань */
+
+.admin-session-panel {
+    margin-bottom: 30px;
+    padding: 26px;
+    background: white;
+    border-radius: 16px;
+}
+
+.admin-session-panel h4 {
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+.admin-session-form {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+    );
+    gap: 18px;
+}
+
+.admin-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-form-field label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #193b36;
+}
+
+.admin-form-field input,
+.admin-form-field select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce5dc;
+    border-radius: 9px;
+    background: white;
+    color: #193b36;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.admin-form-field input:focus,
+.admin-form-field select:focus {
+    outline: 2px solid #a7cf68;
+    outline-offset: 1px;
+}
+
+.admin-create-session-btn {
+    grid-column: 1 / -1;
+    padding: 14px 20px;
+    background: #193b36;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-create-session-btn:hover {
+    background: #2c554a;
+}
+
+.admin-create-session-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#adminSessionMessage {
+    margin-top: 15px;
+}
+
+@media (max-width: 700px) {
+    .admin-session-form {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-session-panel {
+        padding: 18px;
+    }
+}
