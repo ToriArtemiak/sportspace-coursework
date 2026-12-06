@@ -353,3 +353,58 @@ def update_admin_session(
         start_time=training.start_time,
         end_time=training.end_time
     )
+
+
+# Список тренувань, доступних для редагування
+@router.get(
+    "/sessions",
+    response_model=list[AdminSessionRead]
+)
+def get_editable_sessions(
+    admin: User = Depends(get_admin_user),
+    db: Session = Depends(get_db),
+):
+    now = datetime.now(ZoneInfo("Europe/Kyiv"))
+
+    # Перевіряємо, чи має тренування бронювання
+    has_bookings = (
+        select(Booking.id)
+        .where(
+            Booking.training_session_id == TrainingSession.id
+        )
+        .exists()
+    )
+
+    # Показуємо тільки майбутні заняття без бронювань
+    sessions = db.scalars(
+        select(TrainingSession)
+        .where(
+            (
+                (TrainingSession.session_date > now.date())
+                |
+                (
+                    (TrainingSession.session_date == now.date())
+                    &
+                    (TrainingSession.start_time > now.time())
+                )
+            ),
+            ~has_bookings
+        )
+        .order_by(
+            TrainingSession.session_date,
+            TrainingSession.start_time
+        )
+        .limit(100)
+    ).all()
+
+    return [
+        AdminSessionRead(
+            id=session.id,
+            section_id=session.section_id,
+            section_name=session.section.name,
+            session_date=session.session_date,
+            start_time=session.start_time,
+            end_time=session.end_time
+        )
+        for session in sessions
+    ]

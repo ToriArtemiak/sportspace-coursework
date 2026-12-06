@@ -430,5 +430,245 @@
 
     loadAdminSections();
 
+
+    // Редагування тренувань
+
+    const editForm = document.getElementById(
+        "adminEditSessionForm"
+    );
+
+    const editSessionSelect = document.getElementById(
+        "adminEditSessionSelect"
+    );
+
+    const editSectionSelect = document.getElementById(
+        "adminEditSectionSelect"
+    );
+
+    const editDate = document.getElementById(
+        "adminEditDate"
+    );
+
+    const editStart = document.getElementById(
+        "adminEditStart"
+    );
+
+    const editEnd = document.getElementById(
+        "adminEditEnd"
+    );
+
+    const editButton = document.getElementById(
+        "adminEditButton"
+    );
+
+    const editMessage = document.getElementById(
+        "adminEditMessage"
+    );
+
+    let editableSessions = [];
+
+
+    // Завантаження тренувань і секцій
+    async function loadEditableSessions(selectedId = "") {
+        const token = window.sportSpaceAuth?.getToken();
+
+        editableSessions = [];
+
+        editSessionSelect.replaceChildren(
+            new Option("Оберіть тренування", "")
+        );
+
+        editSectionSelect.replaceChildren(
+            new Option("Оберіть секцію", "")
+        );
+
+        editButton.disabled = true;
+
+        if (!token) {
+            editMessage.textContent = "";
+            return;
+        }
+
+        try {
+            const headers = {
+                "Authorization": `Bearer ${token}`
+            };
+
+            const [sessionsResponse, sectionsResponse] =
+                await Promise.all([
+                    fetch("/api/admin/sessions", { headers }),
+                    fetch("/api/sections")
+                ]);
+
+            if (sessionsResponse.status === 403) {
+                return;
+            }
+
+            if (!sessionsResponse.ok ||
+                !sectionsResponse.ok) {
+                throw new Error(
+                    "Не вдалося завантажити тренування."
+                );
+            }
+
+            const sessions = await sessionsResponse.json();
+            const sections = await sectionsResponse.json();
+
+            if (window.sportSpaceAuth?.getToken() !== token) {
+                return;
+            }
+
+            editableSessions = sessions;
+
+            sections.forEach(section => {
+                editSectionSelect.add(
+                    new Option(section.name, section.id)
+                );
+            });
+
+            sessions.forEach(session => {
+                const label =
+                    `№${session.id} — ${session.section_name} ` +
+                    `(${session.session_date}, ` +
+                    `${session.start_time.slice(0, 5)})`;
+
+                editSessionSelect.add(
+                    new Option(label, session.id)
+                );
+            });
+
+            if (selectedId) {
+                editSessionSelect.value = String(selectedId);
+                editSessionSelect.dispatchEvent(
+                    new Event("change")
+                );
+            }
+
+            editButton.disabled = sessions.length === 0;
+
+            if (sessions.length === 0) {
+                editMessage.textContent =
+                    "Немає тренувань без бронювань " +
+                    "для редагування.";
+            } else {
+                editMessage.textContent = "";
+            }
+
+        } catch (error) {
+            if (window.sportSpaceAuth?.getToken() === token) {
+                editMessage.textContent = error.message;
+            }
+        }
+    }
+
+
+    // Заповнюємо форму після вибору тренування
+    editSessionSelect.addEventListener("change", () => {
+        const session = editableSessions.find(
+            item => item.id === Number(editSessionSelect.value)
+        );
+
+        if (!session) {
+            editSectionSelect.value = "";
+            editDate.value = "";
+            editStart.value = "";
+            editEnd.value = "";
+            return;
+        }
+
+        editSectionSelect.value = String(session.section_id);
+        editDate.value = session.session_date;
+        editStart.value = session.start_time.slice(0, 5);
+        editEnd.value = session.end_time.slice(0, 5);
+    });
+
+
+    // Збереження змін
+    editForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const token = window.sportSpaceAuth?.getToken();
+        const sessionId = Number(editSessionSelect.value);
+
+        if (!token || !sessionId) {
+            editMessage.textContent =
+                "Оберіть тренування та увійдіть як адміністратор.";
+            return;
+        }
+
+        if (editStart.value >= editEnd.value) {
+            editMessage.textContent =
+                "Час завершення повинен бути пізніше початку.";
+            return;
+        }
+
+        editButton.disabled = true;
+        editMessage.textContent = "Зберігаємо зміни...";
+
+        try {
+            const response = await fetch(
+                `/api/admin/sessions/${sessionId}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        section_id: Number(editSectionSelect.value),
+                        session_date: editDate.value,
+                        start_time: editStart.value,
+                        end_time: editEnd.value
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    typeof result.detail === "string"
+                        ? result.detail
+                        : `Помилка ${response.status}`
+                );
+            }
+
+            if (window.sportSpaceAuth?.getToken() !== token) {
+                return;
+            }
+
+            await loadEditableSessions(result.id);
+            await loadAdminDashboard();
+
+            // Оновлюємо розклад на головній сторінці
+            if (typeof window.loadSchedule === "function") {
+                await window.loadSchedule();
+            } else {
+                window.dispatchEvent(
+                    new Event("sportspace:schedule-changed")
+                );
+            }
+
+            editMessage.textContent =
+                "Тренування успішно оновлено!";
+
+        } catch (error) {
+            if (window.sportSpaceAuth?.getToken() === token) {
+                editMessage.textContent = error.message;
+            }
+        } finally {
+            editButton.disabled = false;
+        }
+    });
+
+
+    // Оновлення списку після авторизації
+    window.addEventListener(
+        "sportspace:auth-changed",
+        () => loadEditableSessions()
+    );
+
+    loadEditableSessions();
+
     loadAdminDashboard();
 })();

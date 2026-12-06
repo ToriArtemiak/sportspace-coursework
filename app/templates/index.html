@@ -514,6 +514,80 @@
 
         </div>
 
+        <!-- Редагування тренування -->
+        <div class="admin-session-panel">
+
+            <h4>Редагувати тренування</h4>
+
+            <form id="adminEditSessionForm"
+                class="admin-session-form">
+
+                <div class="admin-form-field">
+                    <label for="adminEditSessionSelect">
+                        Оберіть тренування
+                    </label>
+
+                    <select id="adminEditSessionSelect" required>
+                        <option value="">
+                            Завантаження тренувань...
+                        </option>
+                    </select>
+                </div>
+
+                <div class="admin-form-field">
+                    <label for="adminEditSectionSelect">
+                        Спортивна секція
+                    </label>
+
+                    <select id="adminEditSectionSelect" required>
+                        <option value="">Оберіть секцію</option>
+                    </select>
+                </div>
+
+                <div class="admin-form-field">
+                    <label for="adminEditDate">
+                        Дата тренування
+                    </label>
+
+                    <input type="date"
+                        id="adminEditDate"
+                        required>
+                </div>
+
+                <div class="admin-form-field">
+                    <label for="adminEditStart">
+                        Час початку
+                    </label>
+
+                    <input type="time"
+                        id="adminEditStart"
+                        required>
+                </div>
+
+                <div class="admin-form-field">
+                    <label for="adminEditEnd">
+                        Час завершення
+                    </label>
+
+                    <input type="time"
+                        id="adminEditEnd"
+                        required>
+                </div>
+
+                <button type="submit"
+                        id="adminEditButton"
+                        class="admin-create-session-btn">
+                    Зберегти зміни
+                </button>
+
+            </form>
+
+            <p id="adminEditMessage"
+            class="booking-status"
+            role="status"></p>
+
+        </div>
+
         <!-- Таблиця бронювань -->
         <div class="admin-bookings-panel">
 
