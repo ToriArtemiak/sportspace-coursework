@@ -1,0 +1,94 @@
+
+@startuml
+
+title SportSpace — GoF Observer Pattern
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+
+left to right direction
+
+package "app/observer.py" {
+
+    class SportSpaceEvent {
+        +event_type: str
+        +user_id: int
+        +subject: str
+    }
+
+    abstract class EventObserver {
+        {abstract} +update(event: SportSpaceEvent, db: Session): None
+    }
+
+    class NotificationObserver {
+        +update(event: SportSpaceEvent, db: Session): None
+    }
+
+    class EventPublisher {
+        -_observers: list
+        +subscribe(observer: EventObserver)
+        +notify(event: SportSpaceEvent, db: Session)
+    }
+
+}
+
+package "app/models.py" {
+
+    class Notification {
+        +id: int
+        +user_id: int
+        +kind: str
+        +title: str
+        +message: str
+        +is_read: bool
+        +created_at: datetime
+    }
+
+}
+
+class "Booking Service" as BookingService
+class "Subscription Service" as SubscriptionService
+
+' Успадкування інтерфейсу
+EventObserver <|-- NotificationObserver
+
+' Підписка спостерігачів
+EventPublisher o-- "0..*" EventObserver : observers
+
+' Передача події
+EventPublisher ..> SportSpaceEvent : notify()
+EventObserver ..> SportSpaceEvent : update()
+
+' Створення повідомлень
+NotificationObserver ..> Notification : creates
+
+' Виклик видавця подій
+BookingService ..> EventPublisher : booking events
+SubscriptionService ..> EventPublisher : purchase events
+
+note bottom of EventPublisher
+    EventPublisher повідомляє
+    всіх підписаних спостерігачів.
+
+    event_publisher — екземпляр
+    цього класу.
+end note
+
+note right of NotificationObserver
+    Отримує подію та створює
+    сповіщення користувача.
+
+    Запис додається до поточної
+    транзакції SQLite.
+end note
+
+note bottom of SportSpaceEvent
+    Підтримувані типи подій:
+
+    booking_created
+    booking_cancelled
+    subscription_purchased
+end note
+
+@enduml

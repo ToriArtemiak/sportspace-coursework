@@ -1,0 +1,155 @@
+
+@startuml
+
+title SportSpace — UML Class Diagram
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+hide empty methods
+
+left to right direction
+
+package "Користувачі" {
+
+    class User {
+        +id: int
+        +full_name: str
+        +email: str
+        -password_hash: str
+        +role: str
+    }
+
+    class Notification {
+        +id: int
+        +user_id: int
+        +kind: str
+        +title: str
+        +message: str
+        +is_read: bool
+        +created_at: datetime
+    }
+}
+
+package "Спортивний каталог" {
+
+    class SportsCenter {
+        +id: int
+        +name: str
+    }
+
+    class SportsHall {
+        +id: int
+        +name: str
+    }
+
+    class Trainer {
+        +id: int
+    }
+
+    class SportsSection {
+        +id: int
+        +name: str
+        +sport_type: str
+        +level: str
+        +capacity: int
+        +price_uah: int
+    }
+
+    class TrainingSession {
+        +id: int
+        +section_id: int
+        +session_date: date
+        +start_time: time
+        +end_time: time
+    }
+}
+
+package "Бронювання" {
+
+    class Booking {
+        +id: int
+        +user_id: int
+        +training_session_id: int
+        +status: str
+        +created_at: datetime
+    }
+}
+
+package "Система лояльності" {
+
+    class LoyaltyAccount {
+        +id: int
+        +user_id: int
+        +tier: str
+        +points_balance: int
+    }
+
+    class LoyaltyTransaction {
+        +id: int
+        +loyalty_account_id: int
+        +booking_id: int
+        +points_change: int
+        +reason: str
+        +created_at: datetime
+    }
+}
+
+package "Абонементи" {
+
+    class SubscriptionPlan {
+        +id: int
+        +code: str
+        +name: str
+        +price_uah: int
+        +duration_days: int
+        +visit_limit: int
+        +is_active: bool
+    }
+
+    class UserSubscription {
+        +id: int
+        +user_id: int
+        +plan_id: int
+        +starts_at: datetime
+        +ends_at: datetime
+        +remaining_visits: int
+        +price_paid_uah: int
+        +payment_status: str
+    }
+
+    class SubscriptionVisit {
+        +id: int
+        +booking_id: int
+        +user_subscription_id: int
+        +used_at: datetime
+        +restored_at: datetime
+    }
+}
+
+' Зв'язки спортивного каталогу
+SportsCenter "1" -- "0..*" SportsHall
+SportsHall "1" -- "0..*" SportsSection
+Trainer "1" -- "0..*" SportsSection
+SportsSection "1" -- "0..*" TrainingSession
+
+' Зв'язки бронювання
+User "1" -- "0..*" Booking
+TrainingSession "1" -- "0..*" Booking
+
+' Зв'язки системи лояльності
+User "1" -- "0..1" LoyaltyAccount
+LoyaltyAccount "1" -- "0..*" LoyaltyTransaction
+Booking "1" -- "0..*" LoyaltyTransaction
+
+' Зв'язки абонементів
+User "1" -- "0..*" UserSubscription
+SubscriptionPlan "1" -- "0..*" UserSubscription
+
+UserSubscription "1" -- "0..*" SubscriptionVisit
+Booking "1" -- "0..*" SubscriptionVisit
+
+' Зв'язки сповіщень
+User "1" -- "0..*" Notification
+
+@enduml

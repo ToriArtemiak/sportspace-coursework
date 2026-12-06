@@ -1,0 +1,166 @@
+
+@startuml
+
+title SportSpace — Послідовність створення бронювання
+
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+autonumber
+
+actor "Клієнт" as Client
+
+participant "Frontend\nbookings.js" as Frontend
+
+participant "FastAPI\nPOST /api/bookings" as API
+
+participant "Auth\nget_current_user()" as Auth
+
+database "SQLite\nSQLAlchemy" as DB
+
+participant "SubscriptionService" as Subscription
+
+participant "LoyaltyService\nStrategy" as Loyalty
+
+participant "EventPublisher\nObserver" as Publisher
+
+participant "NotificationObserver" as Observer
+
+
+== Початок бронювання ==
+
+Client -> Frontend : Натискає «Забронювати»
+
+Frontend -> API : POST /api/bookings\nJWT + training_session_id
+
+activate API
+
+API -> Auth : Перевірка JWT-токена
+activate Auth
+
+Auth --> API : Авторизований користувач
+deactivate Auth
+
+
+== Перевірка доступності ==
+
+API -> DB : Початок транзакції\nОтримання тренування і бронювань
+
+activate DB
+
+DB --> API : Дані тренування
+
+deactivate DB
+
+note over API
+    Перевіряємо:
+    - чи існує тренування
+    - чи не почалося воно
+    - чи є вільні місця
+    - чи немає повторного бронювання
+end note
+
+alt Бронювання неможливе
+
+    API --> Frontend : HTTP 400 / 404 / 409
+
+    Frontend --> Client : Повідомлення про помилку
+
+else Нове бронювання дозволено
+
+    == Створення бронювання ==
+
+    API -> DB : INSERT Booking\nflush() без commit
+
+    activate DB
+    DB --> API : ID бронювання
+    deactivate DB
+
+
+    == Облік абонемента ==
+
+    API -> Subscription : use_subscription_visit()
+
+    activate Subscription
+
+    Subscription -> DB : Перевірка активного абонемента
+
+    opt Абонемент активний
+
+        Subscription -> DB : Запис використання заняття
+
+        opt Є ліміт відвідувань
+            Subscription -> DB : remaining_visits -= 1
+        end
+
+    end
+
+    Subscription --> API : Результат
+    deactivate Subscription
+
+
+    == Нарахування бонусів ==
+
+    API -> Loyalty : award_booking_points()
+
+    activate Loyalty
+
+    Loyalty -> DB : Отримання LoyaltyAccount
+
+    note over Loyalty
+        GoF Strategy:
+        Standard — 5%
+        Premium — 10%
+        Corporate — 7%
+    end note
+
+    Loyalty -> DB : INSERT LoyaltyTransaction\nОновлення points_balance
+
+    Loyalty --> API : Кількість бонусів
+
+    deactivate Loyalty
+
+
+    == Створення сповіщення ==
+
+    API -> Publisher : notify(booking_created)
+
+    activate Publisher
+
+    Publisher -> Observer : update(event, db)
+
+    activate Observer
+
+    Observer -> DB : INSERT Notification\nбез окремого commit
+
+    Observer --> Publisher : Готово
+
+    deactivate Observer
+
+    Publisher --> API : Готово
+
+    deactivate Publisher
+
+
+    == Завершення транзакції ==
+
+    API -> DB : COMMIT
+
+    activate DB
+
+    DB --> API : Зміни збережено
+
+    deactivate DB
+
+    API --> Frontend : HTTP 201 Created\nДані бронювання
+
+    Frontend -> API : Оновлення розкладу\nта моїх бронювань
+
+    API --> Frontend : Актуальні дані
+
+    Frontend --> Client : «Місце успішно заброньовано!»
+
+end
+
+deactivate API
+
+@enduml

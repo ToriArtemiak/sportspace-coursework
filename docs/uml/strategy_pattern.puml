@@ -1,0 +1,62 @@
+
+@startuml
+
+title SportSpace — GoF Strategy Pattern
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+
+top to bottom direction
+
+package "app/loyalty.py" {
+
+    abstract class LoyaltyStrategy {
+        {abstract} +calculate_points(price_uah: int): int
+        {abstract} +includes_pool(): bool
+    }
+
+    class StandardStrategy {
+        +calculate_points(price_uah: int): int
+        +includes_pool(): bool
+    }
+
+    class PremiumStrategy {
+        +calculate_points(price_uah: int): int
+        +includes_pool(): bool
+    }
+
+    class CorporateStrategy {
+        +calculate_points(price_uah: int): int
+        +includes_pool(): bool
+    }
+
+    LoyaltyStrategy <|-- StandardStrategy
+    LoyaltyStrategy <|-- PremiumStrategy
+    LoyaltyStrategy <|-- CorporateStrategy
+}
+
+note right of StandardStrategy
+    Нарахування бонусів: 5%
+    Доступ до басейну: ні
+end note
+
+note right of PremiumStrategy
+    Нарахування бонусів: 10%
+    Доступ до басейну: так
+end note
+
+note right of CorporateStrategy
+    Нарахування бонусів: 7%
+    Доступ до басейну: ні
+end note
+
+note bottom of LoyaltyStrategy
+    Функція get_loyalty_strategy(tier)
+    вибирає конкретну стратегію.
+
+    loyalty_service.py використовує її
+    для обчислення бонусів.
+end note
+
+@enduml

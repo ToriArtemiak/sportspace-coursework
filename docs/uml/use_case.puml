@@ -1,0 +1,60 @@
+
+@startuml
+
+title SportSpace — Діаграма варіантів використання
+
+left to right direction
+
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Гість" as Guest
+actor "Клієнт" as Client
+actor "Адміністратор" as Admin
+
+rectangle "Система SportSpace" {
+
+    usecase "Перегляд каталогу\nспортивних секцій" as UC1
+    usecase "Перегляд розкладу" as UC2
+
+    usecase "Реєстрація" as UC3
+    usecase "Авторизація" as UC4
+
+    usecase "Бронювання\nтренування" as UC5
+    usecase "Скасування\nбронювання" as UC6
+    usecase "Перегляд власних\nбронювань" as UC7
+
+    usecase "Придбання\nабонемента" as UC8
+    usecase "Перегляд активного\nабонемента" as UC9
+
+    usecase "Перегляд бонусів\nта історії операцій" as UC10
+    usecase "Перегляд\nсповіщень" as UC11
+
+    usecase "Перегляд статистики" as UC12
+    usecase "Перегляд усіх\nбронювань" as UC13
+
+    usecase "Створення\nтренування" as UC14
+    usecase "Редагування\nтренування" as UC15
+}
+
+Guest --> UC1
+Guest --> UC2
+Guest --> UC3
+Guest --> UC4
+
+Client --> UC1
+Client --> UC2
+Client --> UC5
+Client --> UC6
+Client --> UC7
+Client --> UC8
+Client --> UC9
+Client --> UC10
+Client --> UC11
+
+Admin --> UC12
+Admin --> UC13
+Admin --> UC14
+Admin --> UC15
+
+@enduml
