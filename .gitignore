@@ -20,3 +20,6 @@ venv/
 
 # IDE
 .idea/
+
+# VS Code
+.vscode/
