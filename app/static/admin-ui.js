@@ -402,7 +402,7 @@
             sessionMessage.textContent =
                 `Тренування №${result.id} успішно створено!`;
 
-            
+
             // Оновлюємо статистику адміністратора
             await loadAdminDashboard();
 
@@ -587,10 +587,15 @@
     editForm.addEventListener("submit", async event => {
         event.preventDefault();
 
+
         const token = window.sportSpaceAuth?.getToken();
         const sessionId = Number(editSessionSelect.value);
 
-        if (!token || !sessionId) {
+        const selectedSession = editableSessions.find(
+            session => session.id === sessionId
+        );
+
+        if (!token || !selectedSession) {
             editMessage.textContent =
                 "Оберіть тренування та увійдіть як адміністратор.";
             return;
@@ -614,12 +619,14 @@
                         "Content-Type": "application/json",
                         "Authorization": `Bearer ${token}`
                     },
+
                     body: JSON.stringify({
-                        section_id: Number(editSectionSelect.value),
+                        section_id: selectedSession.section_id,
                         session_date: editDate.value,
                         start_time: editStart.value,
                         end_time: editEnd.value
                     })
+
                 }
             );
 

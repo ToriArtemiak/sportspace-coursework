@@ -24,6 +24,8 @@ from app.notifications import router as notifications_router
 
 from app.admin import router as admin_router
 
+from app.profile import router as profile_router
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
@@ -64,6 +66,7 @@ app.include_router(loyalty_router)
 app.include_router(subscriptions_router)
 app.include_router(notifications_router)
 app.include_router(admin_router)
+app.include_router(profile_router)
 
 @app.get("/", response_class=FileResponse)
 def home():

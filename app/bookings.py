@@ -131,6 +131,9 @@ def get_schedule(db: Session = Depends(get_db)):
             .joinedload(SportsSection.trainer),
         )
         .where(
+            TrainingSession.section.has(
+                SportsSection.is_active.is_(True)
+            ),
             or_(
                 TrainingSession.session_date > now.date(),
                 and_(
@@ -182,7 +185,12 @@ def create_booking(
                     status_code=404,
                     detail="Training session not found",
                 )
-
+            # Забороняємо бронювання архівованих секцій
+            if not training.section.is_active:
+                raise HTTPException(
+                    status_code=409,
+                    detail="This sports section is archived",
+                )
             check_future_session(training)
 
             # Перевіряємо попереднє бронювання

@@ -64,6 +64,11 @@ def get_sections(
         joinedload(SportsSection.trainer),
     )
 
+    # Показуємо лише активні секції
+    statement = statement.where(
+        SportsSection.is_active.is_(True)
+    )
+
     if sport_type:
         statement = statement.where(
             SportsSection.sport_type == sport_type

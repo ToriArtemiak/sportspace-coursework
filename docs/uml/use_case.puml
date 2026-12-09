@@ -30,6 +30,9 @@ rectangle "Система SportSpace" {
     usecase "Перегляд бонусів\nта історії операцій" as UC10
     usecase "Перегляд\nсповіщень" as UC11
 
+    usecase "Редагування профілю\nта фотографії" as UC16
+    usecase "Зміна спортивних\nуподобань" as UC17
+
     usecase "Перегляд статистики" as UC12
     usecase "Перегляд усіх\nбронювань" as UC13
 
@@ -51,6 +54,8 @@ Client --> UC8
 Client --> UC9
 Client --> UC10
 Client --> UC11
+Client --> UC16
+Client --> UC17
 
 Admin --> UC12
 Admin --> UC13

@@ -198,42 +198,85 @@ async function loadActiveSubscription() {
         } else {
             activeSubscriptionStatus.textContent = "";
 
-            const card = subscriptionElement(
-                "div",
-                "",
-                "active-subscription-card"
-            );
 
-            card.appendChild(
-                subscriptionElement("h4", data.plan_name)
-            );
+        const card = subscriptionElement(
+            "div",
+            "",
+            "active-subscription-card"
+        );
 
-            card.appendChild(
-                subscriptionElement(
-                    "p",
-                    `Діє до: ${subscriptionDate(data.ends_at)}`
-                )
-            );
+        // Верхня частина картки
+        const header = subscriptionElement(
+            "div", "", "active-subscription-header"
+        );
 
-            const visits = data.remaining_visits === null
-                ? "Без обмежень"
-                : data.remaining_visits;
+        const info = subscriptionElement("div", "");
 
-            card.appendChild(
-                subscriptionElement(
-                    "p",
-                    `Залишилося занять: ${visits}`
-                )
-            );
+        info.appendChild(
+            subscriptionElement(
+                "p",
+                "МІЙ АБОНЕМЕНТ",
+                "my-subscription-card-label"
+            )
+        );
 
-            card.appendChild(
-                subscriptionElement(
-                    "p",
-                    `Оплата: демонстраційна (${data.price_paid_uah} ₴)`
-                )
-            );
+        info.appendChild(
+            subscriptionElement("h4", data.plan_name)
+        );
 
-            activeSubscriptionCard.appendChild(card);
+        // Вартість праворуч
+        const priceBlock = subscriptionElement(
+            "div", "", "active-subscription-price-block"
+        );
+
+        priceBlock.appendChild(
+            subscriptionElement(
+                "span"
+            )
+        );
+
+        priceBlock.appendChild(
+            subscriptionElement(
+                "strong",
+                `${Number(data.price_paid_uah).toLocaleString("uk-UA")} ₴`,
+                "active-subscription-price"
+            )
+        );
+
+        header.appendChild(info);
+        header.appendChild(priceBlock);
+        card.appendChild(header);
+
+        // Деталі абонемента
+        const details = subscriptionElement(
+            "div", "", "active-subscription-details"
+        );
+
+        details.appendChild(
+            subscriptionElement(
+                "p",
+                `Діє до: ${subscriptionDate(data.ends_at)}`
+            )
+        );
+
+        const visits = data.remaining_visits === null
+            ? "Без обмежень"
+            : data.remaining_visits;
+
+        details.appendChild(
+            subscriptionElement(
+                "p",
+                `Залишилося занять: ${visits}`
+            )
+        );
+
+        details.appendChild(
+            subscriptionElement("p", )
+        );
+
+        card.appendChild(details);
+        activeSubscriptionCard.appendChild(card);
+
         }
 
         renderSubscriptionPlans();
@@ -256,6 +299,25 @@ async function purchaseSubscription(code) {
     }
 
     if (purchaseInProgress || !activeLoaded || activeSubscription) {
+        return;
+    }
+
+    const selectedPlan = plans.find(plan => plan.code === code);
+
+    if (!selectedPlan) {
+        subscriptionsStatus.textContent =
+            "Не вдалося знайти обраний абонемент.";
+        return;
+    }
+
+    const confirmed = window.confirm(
+        `Підтвердити демонстраційну оплату?\n\n` +
+        `Абонемент: ${selectedPlan.name}\n` +
+        `Сума: ${Number(selectedPlan.price_uah).toLocaleString("uk-UA")} ₴\n\n` +
+        `Це навчальна імітація. Реальні кошти не списуються.`
+    );
+
+    if (!confirmed) {
         return;
     }
 
@@ -296,7 +358,7 @@ async function purchaseSubscription(code) {
         window.dispatchEvent(
             new Event("sportspace:subscription-purchased")
         );
-        
+
         subscriptionsStatus.textContent =
             "Абонемент успішно активовано!";
 

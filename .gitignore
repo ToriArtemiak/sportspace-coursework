@@ -23,3 +23,12 @@ venv/
 
 # VS Code
 .vscode/
+
+# Uploaded profile photos
+app/static/uploads/
+
+# PlantUML backups
+*.puml.bak
+
+# Generated output
+/out/

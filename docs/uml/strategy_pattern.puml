@@ -59,4 +59,39 @@ note bottom of LoyaltyStrategy
     для обчислення бонусів.
 end note
 
+
+' GoF Factory Method
+package "Factory Method — app/loyalty.py" {
+    abstract class LoyaltyStrategyCreator {
+        {abstract} +create_strategy(): LoyaltyStrategy
+    }
+
+    class StandardStrategyCreator {
+        +create_strategy(): LoyaltyStrategy
+    }
+
+    class PremiumStrategyCreator {
+        +create_strategy(): LoyaltyStrategy
+    }
+
+    class CorporateStrategyCreator {
+        +create_strategy(): LoyaltyStrategy
+    }
+}
+
+LoyaltyStrategyCreator <|-- StandardStrategyCreator
+LoyaltyStrategyCreator <|-- PremiumStrategyCreator
+LoyaltyStrategyCreator <|-- CorporateStrategyCreator
+
+StandardStrategyCreator ..> StandardStrategy : creates
+PremiumStrategyCreator ..> PremiumStrategy : creates
+CorporateStrategyCreator ..> CorporateStrategy : creates
+
+note bottom of LoyaltyStrategyCreator
+    Factory Method створює
+    потрібну Strategy.
+    Вибір здійснює
+    get_loyalty_strategy(tier).
+end note
+
 @enduml

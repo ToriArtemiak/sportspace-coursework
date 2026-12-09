@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SportSpace — Твій простір для спорту</title>
-    <link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/style.css?v=5">
 </head>
 
 <body>
@@ -15,12 +15,12 @@
         <a href="/" class="logo">Sport<span>Space</span>.</a>
 
         <div class="nav-links">
-            <a href="#catalog">Напрямки</a>
-            <a href="#about">Про платформу</a>
-            <a href="/docs">API</a>
+            <!-- <a href="#catalog">Напрямки</a>
+            <a href="#about">Про платформу</a> -->
+            <!-- <a href="/docs">API</a> -->
         </div>
 
-        
+
 <div class="nav-actions">
     <a href="#catalog" class="nav-button">
         Обрати заняття
@@ -99,13 +99,13 @@
                     </a>
                 </div>
 
-                <div class="hero-note">
+                <!-- <div class="hero-note">
                     <span class="note-line"></span>
                     Твій шлях до активного життя починається тут.
-                </div>
+                </div> -->
             </div>
 
-            <div class="hero-visual">
+            <!-- <div class="hero-visual">
                 <div class="visual-label">SPORTSPACE / 01</div>
 
                 <div class="visual-circle">
@@ -126,61 +126,14 @@
                         <strong>250 ₴</strong>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="catalog-section" id="catalog">
-        <div class="container">
-            <div class="section-heading">
-                <div>
-                    <p class="section-kicker">ОБИРАЙ СВОЄ</p>
-                    <h2>Твій рух — твої правила.</h2>
-                </div>
-                <p>
-                    Відкрий напрямок, який відповідає
-                    твоєму настрою та цілям.
-                </p>
-            </div>
-
-            <div class="sport-grid">
-                <article class="sport-card yoga">
-                    <span class="sport-number">01 / BALANCE</span>
-                    <div class="sport-icon" aria-hidden="true">✳</div>
-                    <h3>Йога</h3>
-                    <p>Гармонія тіла та розуму.</p>
-                    <span class="sport-tag">Баланс і гнучкість</span>
-                </article>
-
-                <article class="sport-card fitness">
-                    <span class="sport-number">02 / ENERGY</span>
-                    <div class="sport-icon" aria-hidden="true">↗</div>
-                    <h3>Фітнес</h3>
-                    <p>Сила, витривалість та енергія.</p>
-                    <span class="sport-tag">Сила і активність</span>
-                </article>
-
-                <article class="sport-card swimming">
-                    <span class="sport-number">03 / FLOW</span>
-                    <div class="sport-icon" aria-hidden="true">≈</div>
-                    <h3>Плавання</h3>
-                    <p>Рухайся у власному темпі.</p>
-                    <span class="sport-tag">Рух і відновлення</span>
-                </article>
-            </div>
-
-            <p class="catalog-note">
-                Це попередній вигляд каталогу.
-                Інтерактивні картки та фільтри додамо наступним етапом.
-                <a href="/api/sections">Переглянути дані секцій в API →</a>
-            </p>
+            </div> -->
         </div>
     </section>
 
     <section class="about-section" id="about">
         <div class="container about-grid">
-            <p class="section-kicker">ПРО SPORTSPACE</p>
             <div>
+                <p class="section-kicker">ПРО SPORTSPACE</p>
                 <h2>Спорт має бути доступним і простим.</h2>
                 <p>
                     SportSpace — платформа, що об'єднує
@@ -192,162 +145,324 @@
     </section>
 
 
-<section class="sessions-section" id="sessions">
+<!-- Єдиний каталог тренувань -->
+<section class="catalog-section combined-training-section" id="catalog">
     <div class="container">
+
         <div class="section-heading">
             <div>
-                <p class="section-kicker">ЗНАЙДИ СВОЄ ЗАНЯТТЯ</p>
-                <h2>Доступні тренування</h2>
+                <p class="section-kicker">ОБИРАЙ СВОЄ</p>
+                <h2>Твій рух — твої правила.</h2>
             </div>
-            <p>
-                Обирай спортивний напрямок,
-                рівень підготовки та комфортну ціну.
-            </p>
         </div>
 
-        <div class="catalog-filters">
-            <select id="sportFilter" aria-label="Вид спорту">
-                <option value="">Усі види спорту</option>
-                <option value="Йога">Йога</option>
-                <option value="Фітнес">Фітнес</option>
-                <option value="Плавання">Плавання</option>
-            </select>
+        <!-- Вибір спортивного напрямку -->
+        <div class="sport-grid combined-sport-grid">
 
-            <select id="levelFilter" aria-label="Рівень підготовки">
-                <option value="">Усі рівні</option>
-                <option value="Початковий">Початковий</option>
-                <option value="Середній">Середній</option>
-                <option value="Усі рівні">Для всіх рівнів</option>
-            </select>
+            <button type="button"
+                    class="sport-card yoga"
+                    data-sport="Йога"
+                    aria-pressed="false">
+                <span class="sport-number">01 / BALANCE</span>
+                <span class="sport-icon" aria-hidden="true">✳</span>
+                <h3>Йога</h3>
+                <p>Гармонія тіла та розуму.</p>
+                <span class="sport-tag">Баланс і гнучкість</span>
+            </button>
 
-            <select id="priceFilter" aria-label="Максимальна ціна">
-                <option value="">Будь-яка ціна</option>
-                <option value="250">До 250 ₴</option>
-                <option value="300">До 300 ₴</option>
-                <option value="350">До 350 ₴</option>
-                <option value="400">До 400 ₴</option>
-            </select>
+            <button type="button"
+                    class="sport-card fitness"
+                    data-sport="Фітнес"
+                    aria-pressed="false">
+                <span class="sport-number">02 / ENERGY</span>
+                <span class="sport-icon" aria-hidden="true">↗</span>
+                <h3>Пілатес</h3>
+                <p>Сила, витривалість та енергія.</p>
+                <span class="sport-tag">Сила і активність</span>
+            </button>
+
+            <button type="button"
+                    class="sport-card swimming"
+                    data-sport="Плавання"
+                    aria-pressed="false">
+                <span class="sport-number">03 / FLOW</span>
+                <span class="sport-icon" aria-hidden="true">≈</span>
+                <h3>Плавання</h3>
+                <p>Рухайся у власному темпі.</p>
+                <span class="sport-tag">Рух і відновлення</span>
+            </button>
+
         </div>
 
-        <p id="catalogStatus" role="status">
-            Завантаження занять...
-        </p>
+        <!-- Список тренувань -->
+        <div class="combined-training-results" id="sessions">
 
-        <div class="sessions-grid" id="sessionsList"></div>
-    </div>
-</section>
-
-
-<section class="schedule-section" id="schedule">
-    <div class="container">
-
-        <div class="section-heading">
-            <div>
-                <p class="section-kicker">РОЗКЛАД SPORTSPACE</p>
-                <h2>Найближчі тренування</h2>
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">
+                        ЗНАЙДИ СВОЄ ЗАНЯТТЯ
+                    </p>
+                    <h2>Доступні тренування</h2>
+                </div>
             </div>
 
-            <p>
-                Обирай зручну дату та бронюй місце
-                на своє улюблене заняття.
-            </p>
-        </div>
+            <div class="catalog-filters">
 
-        <p id="scheduleStatus"
-            class="booking-status"
-            role="status">
-            Завантаження розкладу...
-        </p>
+                <select id="sportFilter"
+                        aria-label="Вид спорту">
+                    <option value="">Усі види спорту</option>
+                    <option value="Йога">Йога</option>
+                    <option value="Фітнес">Фітнес</option>
+                    <option value="Плавання">Плавання</option>
+                </select>
 
-        <div id="scheduleList" class="schedule-grid"></div>
+                <select id="levelFilter"
+                        aria-label="Рівень підготовки">
+                    <option value="">Усі рівні</option>
+                    <option value="Початковий">Початковий</option>
+                    <option value="Середній">Середній</option>
+                    <option value="Усі рівні">Для всіх рівнів</option>
+                </select>
 
-    </div>
-</section>
+                <select id="ageFilter" aria-label="Вікова категорія">
+                    <option value="">Будь-який вік</option>
+                    <option value="child">Діти (до 12 років)</option>
+                    <option value="teen">Підлітки (13–17 років)</option>
+                    <option value="adult">Дорослі (від 18 років)</option>
+                </select>
 
+                <select id="priceFilter"
+                        aria-label="Максимальна ціна">
+                    <option value="">Будь-яка ціна</option>
+                    <option value="250">До 250 ₴</option>
+                    <option value="300">До 300 ₴</option>
+                    <option value="350">До 350 ₴</option>
+                    <option value="400">До 400 ₴</option>
+                </select>
 
-<!-- Розклад майбутніх тренувань -->
-<section class="schedule-section" id="schedule">
-    <div class="container">
+            </div>
 
-        <div class="section-heading">
-            <div>
-                <p class="section-kicker">
-                    РОЗКЛАД SPORTSPACE
+            <div id="schedule">
+                <p id="scheduleStatus"
+                    class="booking-status"
+                    role="status">
+                    Завантаження тренувань...
                 </p>
-                <h2>Найближчі тренування</h2>
+
+                <div id="scheduleList"
+                    class="schedule-grid"></div>
             </div>
 
-            <p>
-                Обирай зручну дату та бронюй місце
-                на своє улюблене заняття.
-            </p>
         </div>
-
-        <p id="scheduleStatus"
-            class="booking-status"
-            role="status">
-            Завантаження розкладу...
-        </p>
-
-        <div id="scheduleList"
-            class="schedule-grid">
-        </div>
-
     </div>
 </section>
 
 
-<!-- Абонементи -->
-<section class="subscriptions-section" id="subscriptions">
-    <div class="container">
-
-        <div class="section-heading">
-            <div>
-                <p class="section-kicker">
-                    АБОНЕМЕНТИ SPORTSPACE
-                </p>
-                <h2>Обери свій абонемент</h2>
-            </div>
-
-            <p>
-                Займайся регулярно та заощаджуй
-                на улюблених тренуваннях.
-            </p>
-        </div>
-
-        <p id="subscriptionsStatus"
-            class="booking-status"
-            role="status">
-            Завантаження абонементів...
-        </p>
-
-        <div id="subscriptionPlans"
-            class="subscription-grid">
-        </div>
-
-    </div>
-</section>
 
 <section class="account-section" id="accountSection" hidden>
     <div class="container">
-
         <div class="account-card">
             <div>
                 <p class="section-kicker">ОСОБИСТИЙ КАБІНЕТ</p>
+                <div class="account-avatar">
+                    <img id="accountPhoto"
+                        alt="Фотографія користувача"
+                        hidden>
+
+                    <span id="accountPhotoPlaceholder"
+                            aria-hidden="true">
+                        Фото
+                    </span>
+                </div>
+
                 <h2>
                     Привіт, <span id="accountName"></span>!
                 </h2>
                 <p id="accountEmail"></p>
                 <p id="accountRole"></p>
-            </div>
-
-            <button type="button"
+                <button type="button"
                     id="logoutButton"
                     class="logout-button">
                 Вийти з акаунта
             </button>
+            </div>
+
+            <!-- Кнопка редагування профілю -->
+            <div class="profile-edit-action">
+                <button type="button" id="openProfileDialog"
+                        class="profile-edit-trigger">
+                    Редагувати профіль
+                    <span aria-hidden="true">↗</span>
+                </button>
+            </div>
+
+
         </div>
 
+
+
+
+
+<!-- Модальне вікно редагування профілю -->
+<dialog id="profileDialog" class="profile-dialog">
+    <div class="profile-dialog-content">
+
+        <div class="profile-dialog-header">
+            <div>
+                <p class="section-kicker">ОСОБИСТИЙ КАБІНЕТ</p>
+                <h2>Редагування профілю</h2>
+                <p>Онови свою особисту інформацію.</p>
+            </div>
+
+            <button type="button"
+                    id="closeProfileDialog"
+                    class="profile-dialog-close"
+                    aria-label="Закрити">
+                ×
+            </button>
+        </div>
+
+        <form id="profileForm" class="profile-form">
+
+
+            <!-- Фотографія профілю -->
+            <div class="profile-photo-section">
+
+                <div class="profile-photo-avatar">
+                    <img id="profilePhotoPreview"
+                        alt="Фотографія профілю"
+                        hidden>
+
+                    <span id="profilePhotoPlaceholder">
+                        Фото
+                    </span>
+                </div>
+
+                <div class="profile-photo-info">
+                    <p class="profile-photo-title">
+                        Фотографія профілю
+                    </p>
+
+                    <label for="profilePhotoInput"
+                        class="profile-photo-button">
+                        Обрати фото
+                    </label>
+
+                    <input type="file"
+                        id="profilePhotoInput"
+                        accept="image/jpeg,image/png,image/webp"
+                        hidden>
+
+                    <p class="profile-photo-hint">
+                        JPG, PNG або WEBP, до 2 МБ
+                    </p>
+
+                    <p id="profilePhotoStatus"
+                    role="status"
+                    aria-live="polite"></p>
+                </div>
+
+            </div>
+
+
+            <div class="profile-form-grid">
+
+                <div class="profile-field">
+                    <label for="profileName">Повне ім'я</label>
+                    <input id="profileName"
+                            type="text"
+                            maxlength="120"
+                            autocomplete="name"
+                            required>
+                </div>
+
+                <div class="profile-field">
+                    <label for="profileEmail">Email</label>
+                    <input id="profileEmail"
+                            type="email"
+                            autocomplete="email"
+                            required>
+                </div>
+
+                <div class="profile-field">
+                    <label for="profilePhone">Телефон</label>
+                    <input id="profilePhone"
+                            type="tel"
+                            maxlength="30"
+                            autocomplete="tel"
+                            placeholder="+380...">
+                </div>
+
+                <div class="profile-field">
+                    <label for="profilePreferences">
+                        Спортивні вподобання
+                    </label>
+                    <input id="profilePreferences"
+                            type="text"
+                            maxlength="500"
+                            placeholder="Йога, фітнес, плавання...">
+                </div>
+
+            </div>
+
+            <p id="profileStatus"
+                class="profile-status"
+                role="status"
+                aria-live="polite"></p>
+
+            <div class="profile-dialog-actions">
+                <button type="button"
+                        id="cancelProfileDialog"
+                        class="profile-cancel-btn">
+                    Скасувати
+                </button>
+
+                <button type="submit"
+                        id="profileSaveButton"
+                        class="profile-save-btn">
+                    Зберегти зміни
+                </button>
+            </div>
+        </form>
+
+    </div>
+</dialog>
+
+<!-- Активний абонемент користувача -->
+<section id="activeSubscriptionPanel"
+        class="active-subscription-panel"
+        hidden>
+
+    <div id="activeSubscriptionCard"></div>
+
+    <p id="activeSubscriptionStatus"
+        class="booking-status"
+        role="status"></p>
+    <!-- Мої бронювання: випадаючий список -->
+    <details class="my-bookings-panel bookings-accordion">
+
+        <summary class="loyalty-history-toggle">
+            <span>Мої бронювання</span>
+
+            <span class="loyalty-history-arrow"
+                aria-hidden="true"></span>
+        </summary>
+
+        <div class="bookings-accordion-content">
+
+            <p id="myBookingsStatus"
+            class="booking-status"
+            role="status">
+                Завантаження бронювань...
+            </p>
+
+            <div id="myBookingsList"
+                class="my-bookings-list"></div>
+
+        </div>
+
+</details>
+</section>
 
 <!-- Бонусна картка користувача -->
 <section class="loyalty-panel" id="loyaltyPanel" hidden>
@@ -356,16 +471,16 @@
         <div class="loyalty-card-header">
             <div>
                 <p class="loyalty-label">
-                    SPORTSPACE REWARDS
+                    БОНУСНА СИСТЕМА
                 </p>
-                <h3 id="loyaltyTier">Standard</h3>
+                <h3 id="loyaltyTier"></h3>
             </div>
 
             <span class="loyalty-star">✦</span>
         </div>
 
         <div class="loyalty-balance">
-            <p>Бонусний баланс</p>
+            <p></p>
             <strong>
                 <span id="loyaltyPoints">0</span>
                 <small>балів</small>
@@ -376,21 +491,21 @@
             <span>Нарахування за тренування</span>
             <strong id="loyaltyPercent">5%</strong>
         </div>
-    </div>
 
-    <p id="loyaltyStatus"
-        class="booking-status"
-        role="status"></p>
+<!-- Історія бонусних операцій -->
+<details class="loyalty-history">
 
-    
-    <!-- Історія бонусних операцій -->
-    <div class="loyalty-history">
+    <summary class="loyalty-history-toggle">
+        <span>Історія бонусів</span>
+        <span class="loyalty-history-arrow"
+            aria-hidden="true"></span>
+    </summary>
 
-        <h3>Історія бонусів</h3>
+    <div class="loyalty-history-body">
 
         <p id="loyaltyHistoryStatus"
-        class="booking-status"
-        role="status">
+            class="booking-status"
+            role="status">
             Завантаження історії...
         </p>
 
@@ -400,22 +515,18 @@
 
     </div>
 
+</details>
 
-</section>
 
+    </div>
 
-<!-- Активний абонемент користувача -->
-<section id="activeSubscriptionPanel"
-        class="active-subscription-panel"
-        hidden>
-
-    <h3>Мій абонемент</h3>
-
-    <div id="activeSubscriptionCard"></div>
-
-    <p id="activeSubscriptionStatus"
+    <p id="loyaltyStatus"
         class="booking-status"
         role="status"></p>
+
+
+
+
 
 </section>
 
@@ -534,15 +645,17 @@
                     </select>
                 </div>
 
-                <div class="admin-form-field">
+
+                <div class="admin-form-field" style="display: none !important;">
                     <label for="adminEditSectionSelect">
                         Спортивна секція
                     </label>
 
-                    <select id="adminEditSectionSelect" required>
+                    <select id="adminEditSectionSelect">
                         <option value="">Оберіть секцію</option>
                     </select>
                 </div>
+
 
                 <div class="admin-form-field">
                     <label for="adminEditDate">
@@ -627,17 +740,39 @@
     </section>
 
 
-        <div class="my-bookings-panel">
-            <h3>Мої бронювання</h3>
 
-            <p id="myBookingsStatus"
-                class="booking-status"
-                role="status">
-                Завантаження бронювань...
-            </p>
 
-            <div id="myBookingsList"
-                class="my-bookings-list"></div>
+
+
+    </div>
+</section>
+
+<!-- Абонементи -->
+<section class="subscriptions-section" id="subscriptions">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <p class="section-kicker">
+                    АБОНЕМЕНТИ SPORTSPACE
+                </p>
+                <h2>Обери свій абонемент</h2>
+            </div>
+
+            <!-- <p>
+                Займайся регулярно та заощаджуй
+                на улюблених тренуваннях.
+            </p> -->
+        </div>
+
+        <p id="subscriptionsStatus"
+            class="booking-status"
+            role="status">
+            Завантаження абонементів...
+        </p>
+
+        <div id="subscriptionPlans"
+            class="subscription-grid">
         </div>
 
     </div>
@@ -715,16 +850,16 @@
 <footer class="footer">
     <div class="container footer-inner">
         <a href="/" class="logo">Sport<span>Space</span>.</a>
-        <p>Навчальний проєкт · 2026</p>
     </div>
 </footer>
 
-<script src="/static/catalog.js"></script>
+<!-- <script src="/static/catalog.js"></script> -->
 <script src="/static/auth.js"></script>
-<script src="/static/admin-ui.js"></script>
+<script src="/static/admin-ui.js?v=2"></script>
 <script src="/static/notifications-ui.js"></script>
-<script src="/static/bookings.js"></script>
+<script src="/static/bookings.js?v=5"></script>
 <script src="/static/loyalty-ui.js"></script>
-<script src="/static/subscriptions-ui.js"></script>
+<script src="/static/subscriptions-ui.js?v=3"></script>
+<script src="/static/profile-ui.js"></script>
 </body>
 </html>

@@ -5,6 +5,11 @@ from sqlalchemy.orm import Session
 
 from app.models import Notification
 
+from app.notification_builder import NotificationBuilder
+from app.notification_decorator import (
+    PlainNotificationText,
+    HelpfulHintDecorator,
+)
 
 # Подія, яка відбулася в системі
 @dataclass(frozen=True)
@@ -56,19 +61,33 @@ class NotificationObserver(EventObserver):
         if event.event_type not in messages:
             return
 
+
         title, message = messages[event.event_type]
 
-        notification = Notification(
-            user_id=event.user_id,
-            kind=event.event_type,
-            title=title,
-            message=message,
-            is_read=False,
+        # Decorator — розширення тексту повідомлення
+        notification_text = PlainNotificationText(message)
+
+        if event.event_type == "subscription_purchased":
+            notification_text = HelpfulHintDecorator(
+                notification_text,
+                "Перегляньте деталі абонемента "
+                "в особистому кабінеті.",
+            )
+
+        # Builder — покрокове створення Notification
+        notification = (
+            NotificationBuilder()
+            .for_user(event.user_id)
+            .with_kind(event.event_type)
+            .with_title(title)
+            .with_message(notification_text.render())
+            .build()
         )
 
-        # Додаємо повідомлення до транзакції
+        # Observer додає повідомлення до транзакції
         # commit виконує основна функція
         db.add(notification)
+
 
 
 # Клас, який повідомляє спостерігачів

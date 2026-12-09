@@ -139,39 +139,199 @@ function createScheduleCard(session) {
 }
 
 
-// Завантаження розкладу з FastAPI
+// // Завантаження розкладу з FastAPI
+// async function loadSchedule() {
+//     scheduleStatus.textContent = "Завантаження розкладу...";
+//     scheduleList.replaceChildren();
+
+//     try {
+//         const response = await fetch("/api/schedule");
+
+//         if (!response.ok) {
+//             throw new Error(await readApiError(response));
+//         }
+
+//         const sessions = await response.json();
+
+//         if (sessions.length === 0) {
+//             scheduleStatus.textContent =
+//                 "Майбутніх тренувань поки немає.";
+//             return;
+//         }
+
+//         sessions.forEach((session) => {
+//             scheduleList.appendChild(
+//                 createScheduleCard(session)
+//             );
+//         });
+
+//         scheduleStatus.textContent =
+//             `Доступних тренувань у розкладі: ${sessions.length}`;
+
+//     } catch (error) {
+//         scheduleStatus.textContent = error.message;
+//     }
+// }
+
+
+// Єдиний список доступних тренувань
+const trainingSportFilter = document.getElementById("sportFilter");
+const trainingLevelFilter = document.getElementById("levelFilter");
+const trainingPriceFilter = document.getElementById("priceFilter");
+const trainingAgeFilter = document.getElementById("ageFilter");
+
+let availableTrainingSessions = [];
+let trainingSectionsById = new Map();
+
+
+ // Перевірка вікової категорії тренування
+function matchesAgeCategory(section, category) {
+    if (!category) return true;
+
+    const ageRanges = {
+        child: [0, 12],
+        teen: [13, 17],
+        adult: [18, Infinity]
+    };
+
+    const range = ageRanges[category];
+
+    if (!range) return true;
+
+    const minAge = section.min_age ?? 0;
+    const maxAge = section.max_age ?? Infinity;
+
+    return (
+        minAge <= range[1] &&
+        maxAge >= range[0]
+    );
+}
+
+
+// Відображення занять з урахуванням фільтрів
+function renderFilteredSchedule() {
+    const sport = trainingSportFilter.value;
+    const level = trainingLevelFilter.value;
+    const maxPrice = trainingPriceFilter.value;
+    const age = trainingAgeFilter.value;
+    const filtered = availableTrainingSessions.filter(session => {
+        const section = trainingSectionsById.get(session.section_id);
+
+
+    return (
+        (!sport || session.sport_type === sport) &&
+        (!level || section?.level === level) &&
+        (!maxPrice || session.price_uah <= Number(maxPrice)) &&
+        (!age || (section && matchesAgeCategory(section, age)))
+    );
+
+    });
+
+    scheduleList.replaceChildren();
+
+    if (availableTrainingSessions.length === 0) {
+        scheduleStatus.textContent =
+            "Майбутніх тренувань поки немає.";
+        return;
+    }
+
+    if (filtered.length === 0) {
+        scheduleStatus.textContent =
+            "За вибраними фільтрами тренувань не знайдено.";
+        return;
+    }
+
+    filtered.forEach(session => {
+        scheduleList.appendChild(createScheduleCard(session));
+    });
+
+    scheduleStatus.textContent =
+        `Знайдено тренувань: ${filtered.length}`;
+}
+
+// Завантаження реальних тренувань і даних секцій
 async function loadSchedule() {
-    scheduleStatus.textContent = "Завантаження розкладу...";
+    scheduleStatus.textContent = "Завантаження тренувань...";
     scheduleList.replaceChildren();
 
     try {
-        const response = await fetch("/api/schedule");
+        const [scheduleResponse, sectionsResponse] =
+            await Promise.all([
+                fetch("/api/schedule"),
+                fetch("/api/sections")
+            ]);
 
-        if (!response.ok) {
-            throw new Error(await readApiError(response));
+        if (!scheduleResponse.ok || !sectionsResponse.ok) {
+            throw new Error("Не вдалося отримати тренування.");
         }
 
-        const sessions = await response.json();
+        availableTrainingSessions =
+            await scheduleResponse.json();
 
-        if (sessions.length === 0) {
-            scheduleStatus.textContent =
-                "Майбутніх тренувань поки немає.";
-            return;
-        }
+        const sections = await sectionsResponse.json();
 
-        sessions.forEach((session) => {
-            scheduleList.appendChild(
-                createScheduleCard(session)
-            );
-        });
+        trainingSectionsById = new Map(
+            sections.map(section => [section.id, section])
+        );
 
-        scheduleStatus.textContent =
-            `Доступних тренувань у розкладі: ${sessions.length}`;
+        renderFilteredSchedule();
 
     } catch (error) {
+        console.error("Помилка розкладу:", error);
         scheduleStatus.textContent = error.message;
     }
 }
+
+// Підсвічування активного спортивного напрямку
+function updateSelectedSport() {
+    document.querySelectorAll(
+        ".combined-sport-grid [data-sport]"
+    ).forEach(card => {
+        const active =
+            card.dataset.sport === trainingSportFilter.value;
+
+        card.classList.toggle("is-selected", active);
+        card.setAttribute("aria-pressed", String(active));
+    });
+}
+
+
+// Реакція на зміну всіх чотирьох фільтрів
+[
+    trainingSportFilter,
+    trainingLevelFilter,
+    trainingAgeFilter,
+    trainingPriceFilter
+].forEach(filter => {
+    filter.addEventListener("change", () => {
+        updateSelectedSport();
+        renderFilteredSchedule();
+    });
+});
+
+
+// Вибір напрямку через великі кольорові картки
+document.querySelectorAll(
+    ".combined-sport-grid [data-sport]"
+).forEach(card => {
+    card.addEventListener("click", () => {
+        const selectedSport = card.dataset.sport;
+
+        trainingSportFilter.value =
+            trainingSportFilter.value === selectedSport
+                ? ""
+                : selectedSport;
+
+        trainingSportFilter.dispatchEvent(
+            new Event("change")
+        );
+
+        document.getElementById("sessions").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+});
 
 
 // Завантаження власних бронювань

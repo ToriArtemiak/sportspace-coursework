@@ -91,4 +91,57 @@ note bottom of SportSpaceEvent
     subscription_purchased
 end note
 
+
+package "GoF Builder — notification_builder.py" {
+    class NotificationBuilder {
+        +for_user(user_id: int)
+        +with_kind(kind: str)
+        +with_title(title: str)
+        +with_message(message: str)
+        +build(): Notification
+    }
+}
+
+package "GoF Decorator — notification_decorator.py" {
+    abstract class NotificationText {
+        {abstract} +render(): str
+    }
+
+    class PlainNotificationText {
+        +render(): str
+    }
+
+    class NotificationTextDecorator {
+        -wrapped: NotificationText
+        +render(): str
+    }
+
+    class HelpfulHintDecorator {
+        -hint: str
+        +render(): str
+    }
+}
+
+NotificationText <|-- PlainNotificationText
+NotificationText <|-- NotificationTextDecorator
+NotificationTextDecorator <|-- HelpfulHintDecorator
+
+NotificationTextDecorator o--> NotificationText : wraps
+
+NotificationObserver ..> NotificationBuilder : uses
+NotificationObserver ..> PlainNotificationText : creates
+NotificationObserver ..> HelpfulHintDecorator : adds hint
+
+NotificationBuilder ..> Notification : builds
+
+note bottom of NotificationBuilder
+    Builder формує Notification
+    через послідовні виклики.
+end note
+
+note bottom of HelpfulHintDecorator
+    Decorator доповнює текст
+    при придбанні абонемента.
+end note
+
 @enduml

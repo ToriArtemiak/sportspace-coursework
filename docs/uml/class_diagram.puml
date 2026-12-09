@@ -20,6 +20,16 @@ package "Користувачі" {
         +role: str
     }
 
+
+    class UserProfile {
+        +id: int
+        +user_id: int
+        +phone: str | None
+        +photo_path: str | None
+        +sports_preferences: str | None
+    }
+
+
     class Notification {
         +id: int
         +user_id: int
@@ -36,15 +46,22 @@ package "Спортивний каталог" {
     class SportsCenter {
         +id: int
         +name: str
+        +city: str
+        +address: str
     }
 
     class SportsHall {
         +id: int
         +name: str
+        +capacity: int
+        +sport_center_id: int
     }
 
     class Trainer {
         +id: int
+        +full_name: str
+        +specialization: str
+        +experience_years: int
     }
 
     class SportsSection {
@@ -52,9 +69,15 @@ package "Спортивний каталог" {
         +name: str
         +sport_type: str
         +level: str
+        +min_age: int
+        +max_age: int
         +capacity: int
         +price_uah: int
+        +is_active: bool
+        +hall_id: int
+        +trainer_id: int
     }
+
 
     class TrainingSession {
         +id: int
@@ -127,6 +150,9 @@ package "Абонементи" {
     }
 }
 
+' Зв'язок користувача з профілем
+User "1" -- "0..1" UserProfile
+
 ' Зв'язки спортивного каталогу
 SportsCenter "1" -- "0..*" SportsHall
 SportsHall "1" -- "0..*" SportsSection
@@ -151,5 +177,79 @@ Booking "1" -- "0..*" SubscriptionVisit
 
 ' Зв'язки сповіщень
 User "1" -- "0..*" Notification
+
+
+package "GoF — система лояльності" {
+    abstract class LoyaltyStrategy {
+        +calculate_points(price_uah: int): int
+        +includes_pool(): bool
+    }
+
+    class StandardStrategy
+    class PremiumStrategy
+    class CorporateStrategy
+
+    abstract class LoyaltyStrategyCreator {
+        +create_strategy(): LoyaltyStrategy
+    }
+
+    class StandardStrategyCreator
+    class PremiumStrategyCreator
+    class CorporateStrategyCreator
+}
+
+LoyaltyStrategy <|-- StandardStrategy
+LoyaltyStrategy <|-- PremiumStrategy
+LoyaltyStrategy <|-- CorporateStrategy
+
+LoyaltyStrategyCreator <|-- StandardStrategyCreator
+LoyaltyStrategyCreator <|-- PremiumStrategyCreator
+LoyaltyStrategyCreator <|-- CorporateStrategyCreator
+
+StandardStrategyCreator ..> StandardStrategy : creates
+PremiumStrategyCreator ..> PremiumStrategy : creates
+CorporateStrategyCreator ..> CorporateStrategy : creates
+LoyaltyAccount ..> LoyaltyStrategy : Strategy
+
+package "GoF — сповіщення" {
+    class SportSpaceEvent
+
+    abstract class EventObserver {
+        +update(event, db)
+    }
+
+    class NotificationObserver
+
+    class EventPublisher {
+        +subscribe(observer)
+        +notify(event, db)
+    }
+
+    class NotificationBuilder {
+        +build(): Notification
+    }
+
+    abstract class NotificationText {
+        +render(): str
+    }
+
+    class PlainNotificationText
+    class NotificationTextDecorator
+    class HelpfulHintDecorator
+}
+
+EventObserver <|-- NotificationObserver
+EventPublisher o-- EventObserver : Observer
+EventPublisher ..> SportSpaceEvent
+
+NotificationObserver ..> NotificationBuilder : Builder
+NotificationBuilder ..> Notification : builds
+
+NotificationText <|-- PlainNotificationText
+NotificationText <|-- NotificationTextDecorator
+NotificationTextDecorator <|-- HelpfulHintDecorator
+NotificationTextDecorator o-- NotificationText : Decorator
+
+NotificationObserver ..> HelpfulHintDecorator : uses
 
 @enduml

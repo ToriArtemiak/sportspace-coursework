@@ -45,17 +45,47 @@ class CorporateStrategy(LoyaltyStrategy):
 
 
 # Вибір стратегії залежно від тарифу
+
+# Factory Method — створення стратегій лояльності
+
+class LoyaltyStrategyCreator(ABC):
+
+    @abstractmethod
+    def create_strategy(self) -> LoyaltyStrategy:
+        pass
+
+
+class StandardStrategyCreator(LoyaltyStrategyCreator):
+
+    def create_strategy(self) -> LoyaltyStrategy:
+        return StandardStrategy()
+
+
+class PremiumStrategyCreator(LoyaltyStrategyCreator):
+
+    def create_strategy(self) -> LoyaltyStrategy:
+        return PremiumStrategy()
+
+
+class CorporateStrategyCreator(LoyaltyStrategyCreator):
+
+    def create_strategy(self) -> LoyaltyStrategy:
+        return CorporateStrategy()
+
+
+# Вибір фабрики залежно від типу картки
 def get_loyalty_strategy(tier: str) -> LoyaltyStrategy:
 
-    strategies = {
-        "standard": StandardStrategy,
-        "premium": PremiumStrategy,
-        "corporate": CorporateStrategy,
+    creators = {
+        "standard": StandardStrategyCreator,
+        "premium": PremiumStrategyCreator,
+        "corporate": CorporateStrategyCreator,
     }
 
-    strategy_class = strategies.get(tier)
+    creator_class = creators.get(tier)
 
-    if strategy_class is None:
+    if creator_class is None:
         raise ValueError(f"Unknown loyalty tier: {tier}")
 
-    return strategy_class()
+    creator = creator_class()
+    return creator.create_strategy()

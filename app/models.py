@@ -84,6 +84,13 @@ class SportsSection(Base):
     capacity: Mapped[int] = mapped_column(nullable=False)
     price_uah: Mapped[int] = mapped_column(nullable=False)
 
+    # Активна секція чи архівована
+    is_active: Mapped[bool] = mapped_column(
+        nullable=False,
+        default=True,
+        server_default="1"
+    )
+
     hall_id: Mapped[int] = mapped_column(
         ForeignKey("sports_halls.id"),
         nullable=False
@@ -148,6 +155,11 @@ class User(Base):
     )
 
     loyalty_account: Mapped["LoyaltyAccount"] = relationship(
+    back_populates="user",
+    uselist=False
+    )
+
+    profile: Mapped["UserProfile"] = relationship(
     back_populates="user",
     uselist=False
     )
@@ -532,4 +544,42 @@ class Notification(Base):
             timezone.utc
         ).replace(tzinfo=None),
         nullable=False
+    )
+
+
+# Додаткова інформація профілю користувача
+class UserProfile(Base):
+    __tablename__ = "user_profiles"
+
+    id: Mapped[int] = mapped_column(
+        primary_key=True
+    )
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id"),
+        unique=True,
+        nullable=False
+    )
+
+    # Контактний номер телефону
+    phone: Mapped[str | None] = mapped_column(
+        String(30),
+        nullable=True
+    )
+
+    # Шлях до фотографії профілю
+    photo_path: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True
+    )
+
+    # Спортивні вподобання
+    sports_preferences: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True
+    )
+
+    # Зв'язок із користувачем
+    user: Mapped["User"] = relationship(
+        back_populates="profile"
     )

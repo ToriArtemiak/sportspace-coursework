@@ -74,6 +74,27 @@ function createSessionCard(section) {
     return card;
 }
 
+
+function matchesAgeCategory(section, category) {
+    if (!category) return true;
+
+    const ageRanges = {
+        child: [0, 12],
+        teen: [13, 17],
+        adult: [18, Infinity]
+    };
+
+    const range = ageRanges[category];
+
+    if (!range) return true;
+
+    const minAge = section.min_age ?? 0;
+    const maxAge = section.max_age ?? Infinity;
+
+    return minAge <= range[1] && maxAge >= range[0];
+}
+
+
 // Отримання даних із FastAPI
 async function loadSections() {
     catalogStatus.textContent = "Завантаження занять...";
